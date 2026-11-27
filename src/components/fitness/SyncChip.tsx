@@ -19,7 +19,7 @@ export default function SyncChip() {
   }, []);
 
   let label = 'On this device';
-  let hint = 'Saved in this browser only. Create an account in Profile to back it up and use it on other devices.';
+  let hint = 'Saved in this browser only. Sign in or create an account to back it up and use it on other devices.';
   let Icon = HardDrive;
   let color = 'var(--f-muted)';
   let phase = 'local';
@@ -32,7 +32,7 @@ export default function SyncChip() {
     label = 'Checking sign-in';
   }
   return (
-    <Link to="/fitness/profile" className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border px-2.5 text-[11px] font-semibold" style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }} title={hint} aria-label={`${label}. ${hint}`} data-testid="sync-chip" data-phase={phase}>
+    <Link to={status === 'signedOut' ? '/fitness/auth' : '/fitness/profile'} className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border px-2.5 text-[11px] font-semibold" style={{ borderColor: 'var(--f-border)', color: 'var(--f-text)' }} title={hint} aria-label={`${label}. ${hint}`} data-testid="sync-chip" data-phase={phase}>
       <Icon className="h-3.5 w-3.5" style={{ color }} aria-hidden="true" />
       {label}
     </Link>

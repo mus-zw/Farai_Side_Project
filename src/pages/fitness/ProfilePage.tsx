@@ -9,7 +9,7 @@ import { hasConsent } from '../../utils/consent';
 import EngineeredBy from '../../components/EngineeredBy';
 import { isStandalone, linkTo } from '../../utils/site';
 import { ArrowLeft, ScanSearch, UserCircle2 } from 'lucide-react';
-import { DAILY_LIMITS, GOAL_LABEL, Goal, SCHEDULE_LABEL, Schedule, Unit, MAX_ATHLETE_NAME, cleanAthleteName, cleanWeightInput, num } from '../../utils/fitness';
+import { DAILY_LIMITS, GOAL_LABEL, Goal, SCHEDULE_LABEL, Schedule, Unit, MAX_ATHLETE_NAME, cleanAthleteName, cleanWeightInput, displayName, num } from '../../utils/fitness';
 import { renameAthlete, resetEverything, seedSampleData, startFresh } from '../../utils/fitnessDb';
 import { useFitness } from '../../components/fitness/FitnessProvider';
 import { useProfile } from '../../components/ProfileProvider';
@@ -51,11 +51,11 @@ export default function ProfilePage() {
       <section className="f-card space-y-4" data-testid="athlete-card">
         <div className="flex items-center gap-3">
           <span className="f-avatar lg" aria-hidden="true">
-            {athlete.name.charAt(0).toUpperCase()}
+            {displayName(athlete.name).charAt(0)}
           </span>
           <div className="min-w-0">
             <div className="truncate text-lg font-bold" data-testid="athlete-name">
-              {athlete.name}
+              {displayName(athlete.name)}
             </div>
             <div className="f-small">
               {guest ? 'Guest · sample data' : 'Athlete profile'} · since {new Date(athlete.createdAt).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}

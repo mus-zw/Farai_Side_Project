@@ -1,6 +1,7 @@
 import { Suspense, useEffect } from 'react';
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom';
-import { Home, CalendarCheck, Dumbbell, LineChart, Utensils } from 'lucide-react';
+import { Home, CalendarCheck, Dumbbell, LineChart, LogIn, Utensils } from 'lucide-react';
+import { displayName } from '../../utils/fitness';
 import { FitnessProvider, useFitness } from './FitnessProvider';
 import { FitnessAuthProvider, useFitnessAuth } from './FitnessAuthProvider';
 import RestTimerBar from './RestTimerBar';
@@ -26,6 +27,7 @@ const TITLES: Record<string, string> = {
   '/fitness/nutrition': 'Nutrition',
   '/fitness/progress': 'Progress',
   '/fitness/profile': 'Profile',
+  '/fitness/auth': 'Account',
 };
 
 /** One-click Portfolio, the current view, and the active athlete. */
@@ -46,19 +48,29 @@ function AppBar() {
           <Home className="h-4 w-4" /> Portfolio
         </SiteLink>
       ) : (
-        <span className="inline-flex items-center gap-1.5 text-xs font-bold f-muted" data-testid="brand-mark">
-          <Dumbbell className="h-4 w-4 f-accent" /> Fitness Hub
-        </span>
+        <span />
       )}
-      <h1 className="f-title" data-testid="view-title">
-        {title}
-      </h1>
-      {athlete ? (
-        <Link to="/fitness/profile" className="f-athlete" data-testid="athlete-chip" aria-label={`Athlete profile: ${athlete.name}${athlete.mode === 'guest' ? ' (guest)' : ''}`}>
+      <div className="f-brand" data-testid="brand-mark">
+        <b>
+          <Dumbbell className="mr-1 inline h-4 w-4 f-accent" aria-hidden="true" />
+          Fitness Hub
+        </b>
+        <h1 className="f-title" data-testid="view-title">
+          {title}
+        </h1>
+      </div>
+      <div className="f-top-right">
+        {authStatus === 'signedOut' && !pathname.startsWith('/fitness/auth') && (
+          <Link to="/fitness/auth" state={{ from: pathname }} className="f-btn" style={{ minHeight: 36, padding: '0 10px', fontSize: 12 }} data-testid="header-signin" aria-label="Sign in or create an account to sync your data">
+            <LogIn className="h-4 w-4" aria-hidden="true" /> Sign in
+          </Link>
+        )}
+        {athlete ? (
+        <Link to="/fitness/profile" className="f-athlete" data-testid="athlete-chip" aria-label={`Profile: ${displayName(athlete.name)}${athlete.mode === 'guest' ? ' (guest)' : ''}`}>
           <span className="f-avatar" aria-hidden="true">
-            {athlete.name.charAt(0).toUpperCase()}
+            {displayName(athlete.name).charAt(0)}
           </span>
-          {athlete.mode === 'guest' ? <span className="f-guesttag">Guest</span> : <span className="f-athlete-name">{athlete.name}</span>}
+          {athlete.mode === 'guest' ? <span className="f-guesttag">Guest</span> : <span className="f-athlete-name">{displayName(athlete.name)}</span>}
           {pro && <span className="f-guesttag" style={{ color: 'var(--f-accent)', borderColor: 'var(--f-accent)' }} data-testid="pro-badge">Pro</span>}
           {authStatus === 'signedIn' && (
             <span
@@ -70,9 +82,8 @@ function AppBar() {
             />
           )}
         </Link>
-      ) : (
-        <span />
-      )}
+        ) : null}
+      </div>
     </header>
   );
 }

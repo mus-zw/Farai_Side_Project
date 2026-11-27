@@ -18,6 +18,7 @@ const TrainPage = lazy(() => import('./pages/fitness/TrainPage'));
 const NutritionPage = lazy(() => import('./pages/fitness/NutritionPage'));
 const ProgressPage = lazy(() => import('./pages/fitness/ProgressPage'));
 const ProfilePage = lazy(() => import('./pages/fitness/ProfilePage'));
+const AuthPage = lazy(() => import('./pages/fitness/AuthPage'));
 const AppLoading = () => <div className="min-h-screen" style={{ background: '#0a0c0f' }} aria-busy="true" />;
 import { ProfileProvider } from './components/ProfileProvider';
 import { ConsentProvider } from './components/ConsentProvider';
@@ -92,6 +93,7 @@ export default function App() {
               {/* The Form Coach lives in Progress. */}
               <Route path="coach" element={<Navigate to="/fitness/progress#coach" replace />} />
               <Route path="profile" element={<ProfilePage />} />
+              <Route path="auth" element={<AuthPage />} />
               {/* The old name for the profile screen. */}
               <Route path="more" element={<Navigate to="/fitness/profile" replace />} />
             </Route>

@@ -138,6 +138,13 @@ export function cleanAthleteName(raw: unknown): string | null {
   return name.length >= 1 ? name : null;
 }
 
+/** How a name is shown: an all-lowercase or all-capitals name is title-cased ("farai musariri" → "Farai Musariri"); a name with mixed case is left as typed. */
+export function displayName(raw: string): string {
+  const n = raw.trim();
+  if (n !== n.toLowerCase() && n !== n.toUpperCase()) return n;
+  return n.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (_, sep: string, ch: string) => sep + ch.toUpperCase());
+}
+
 /**
  * Full daily targets from the three a person actually thinks about (calories,
  * protein, meals): fat is set to about 28% of calories and carbs take the rest.

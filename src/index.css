@@ -134,8 +134,8 @@ body {
   --f-gold: #ffb020;
   --f-good: #3ddc97;
   --f-bad: #ff5470;
-  --f-top-bg: rgba(10, 12, 15, 0.9);
-  --f-nav-bg: rgba(14, 17, 21, 0.96);
+  --f-top-bg: #0a0c0f;
+  --f-nav-bg: #0e1115;
   --f-rest-bg: rgba(20, 24, 29, 0.96);
   --f-pop-bg: #171c22;
   --f-border-strong: #3a4552;
@@ -164,8 +164,8 @@ body {
   --f-gold: #8a5300;
   --f-good: #0b7a4a;
   --f-bad: #b3203b;
-  --f-top-bg: rgba(244, 246, 249, 0.92);
-  --f-nav-bg: rgba(255, 255, 255, 0.96);
+  --f-top-bg: #f4f6f9;
+  --f-nav-bg: #ffffff;
   --f-rest-bg: rgba(255, 255, 255, 0.97);
   --f-pop-bg: #ffffff;
   --f-border-strong: #aeb7c4;
@@ -198,17 +198,19 @@ body {
   min-height: calc(56px + env(safe-area-inset-top));
   padding: env(safe-area-inset-top) max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
   background: var(--f-top-bg);
-  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--f-border);
 }
 [data-theme="fitness"] .f-top > :first-child { justify-self: start; }
 [data-theme="fitness"] .f-top > :last-child { justify-self: end; min-width: 0; }
+[data-theme="fitness"] .f-brand { display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+[data-theme="fitness"] .f-brand > b { font-family: var(--font-display); font-size: 15px; font-weight: 800; letter-spacing: 0.01em; white-space: nowrap; }
+[data-theme="fitness"] .f-top-right { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; }
 [data-theme="fitness"] .f-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--f-muted);
   white-space: nowrap;
 }
 [data-theme="fitness"] .f-athlete {
@@ -271,7 +273,6 @@ body {
   height: calc(var(--f-nav-h) + env(safe-area-inset-bottom));
   padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   background: var(--f-nav-bg);
-  backdrop-filter: blur(14px);
   border-top: 1px solid var(--f-border);
 }
 [data-theme="fitness"] .f-nav-item {

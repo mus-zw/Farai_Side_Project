@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, Play, Utensils } from 'lucide-react';
-import { DAY_LABEL, DayType, Meal, Session, Targets, WeightEntry, mealTotals, nextInRotation, plannedDayFor, plannedDaysPerWeek, progress, sessionSetCount, sessionVolume, shiftDate, toISODate, weekPlan } from '../../utils/fitness';
+import { DAY_LABEL, displayName, DayType, Meal, Session, Targets, WeightEntry, mealTotals, nextInRotation, plannedDayFor, plannedDaysPerWeek, progress, sessionSetCount, sessionVolume, shiftDate, toISODate, weekPlan } from '../../utils/fitness';
 import { coachInsights } from '../../utils/coachInsights';
 import { weekStartOf } from '../../utils/fitnessMath';
 import { db, getDraft, sessionsNewestFirst, useLive } from '../../utils/fitnessDb';
@@ -100,7 +100,7 @@ export default function TodayHero() {
   const doneThisWeek = week.filter((d) => d.done).length;
   const plannedThisWeek = plannedDaysPerWeek(settings.schedule);
 
-  const name = athlete && athlete.mode !== 'guest' ? athlete.name : '';
+  const name = athlete && athlete.mode !== 'guest' ? displayName(athlete.name) : '';
   const nothingToday = todaysMeals.length === 0 && !doneToday && !inProgress;
 
   return (
