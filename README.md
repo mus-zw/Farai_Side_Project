@@ -25,6 +25,29 @@ A production-grade, authentic portfolio and interactive computer vision suite de
 
 ---
 
+## 🏋️ Fitness Hub — Working Prototype (Live)
+
+**Live demo: [fitness-hub-roan-alpha.vercel.app](https://fitness-hub-roan-alpha.vercel.app)** · Source: [github.com/mus-zw/fitness-hub](https://github.com/mus-zw/fitness-hub)
+
+A solo-built, deployed prototype of an installable (PWA) training and nutrition app. It is a low-scale working demo, not a commercial launch. Billing runs in **Paystack test mode**, so no real money moves.
+
+**Stack:** React 19 · TypeScript · Vite · Tailwind CSS (dark "Liquid Glass" UI) · Dexie.js (IndexedDB) · Firebase Auth and Firestore · Paystack subscriptions (test mode) · Vercel serverless functions · MediaPipe Pose Landmarker.
+
+**What it does**
+- **Local-first tracking:** workouts and nutrition are stored on the device in IndexedDB (`farai_fitness`) and work offline. Signing out never deletes them.
+- **Form Coach:** pose estimation runs in the browser. Camera frames and body landmarks stay on the device and are never uploaded.
+- **The Hub (`/hub`):** gym and trainer discovery, with a sample directory and live Google Places search.
+- **Fitness Hub Pro (R79 / month, test flow):** live search is gated to subscribers, with a daily search limit.
+
+**Security and privacy design**
+- The pro gate fails closed: if auth, the subscription record or the upstream search is unavailable, the app falls back to the sample directory.
+- The server verifies Firebase ID tokens (RS256, against Google's keys) before any live search.
+- Paystack webhooks are checked with an HMAC-SHA512 signature and handled idempotently.
+- Firestore security rules: each user can only access their own data, can only read (not write) their subscription record, and has no access to usage or billing collections.
+- Sync never uploads video, landmarks or biometrics, and never stores GPS coordinates.
+
+---
+
 ## 🚀 Interactive Computer Vision Suite (`/demo`)
 - **Sample images** (inputs only; every detection comes from the backend):
   - *General scenes* that COCO-trained models handle well. The default is `public/samples/bus.jpg`, the Ultralytics demo image (`ultralytics/assets/bus.jpg`, shipped with the `ultralytics` package; also at https://ultralytics.com/images/bus.jpg).
@@ -43,6 +66,12 @@ A production-grade, authentic portfolio and interactive computer vision suite de
 - **ML / Computer Vision**: PyTorch, TensorFlow, OpenCV, YOLOv8, Mask R-CNN, RT-DETR
 - **Web & Deployment**: React, FastAPI, REST APIs, Docker, Vite, Tailwind CSS
 - **Tools**: Git, VS Code, Jupyter, Linux (Ubuntu)
+
+---
+
+## 🔍 Demo Feature Details (`/demo`)
+
+### 1. Image Analysis
 - **Single Image Analysis**:
   - Drag-and-drop ingestion (up to 50MB, JPG/PNG/WebP) with real-time streaming progress tracking
   - **Before/After Split Slider**: Draggable comparison slider with keyboard accessibility (arrow keys) and instant toggle to side-by-side mode
@@ -121,9 +150,9 @@ The application will be live at `http://localhost:3000`.
 
 ## Backend API
 
-The app needs the FastAPI backend in `cv-backend` (YOLOv8-seg); see its
-`README.md`. It has no offline mode: every detection shown comes from the
-backend, and if the backend is unreachable or errors, the UI shows the error.
+Batch, comparison and video analysis need the FastAPI backend in `cv-backend` (YOLOv8-seg); see its
+`README.md`. Every detection shown comes from a real model run, either on the backend or, for single images,
+in the browser (see the next section). If the backend is unreachable or errors, the UI shows the error.
 
 - **Base URL**: `VITE_API_URL`; unset, it is `http://localhost:8000` under `npm run dev` and the page's own origin in a production build. Overridable at
   runtime from **API Config** on the Demo page (stored as a base URL in
