@@ -3,6 +3,7 @@
  * Opens with VITE_FITNESS_PREVIEW_KEY; VITE_FITNESS_LAUNCHED=true removes it.
  */
 import { createPreviewGate } from './previewGate';
+import { FITNESS_IS_EXTERNAL } from './site';
 
 export {
   sha256Hex,
@@ -21,7 +22,8 @@ const FITNESS_HASH: string = typeof __FITNESS_PREVIEW_SHA256__ === 'string' ? __
 export const fitnessGate = createPreviewGate({
   storageKey: PREVIEW_STORAGE_KEY,
   hashes: [FITNESS_HASH],
-  launched: import.meta.env.VITE_FITNESS_LAUNCHED === 'true',
+  // Launched when the env says so, or when the portfolio links to the live app on its own site.
+  launched: import.meta.env.VITE_FITNESS_LAUNCHED === 'true' || FITNESS_IS_EXTERNAL,
   dev: Boolean(import.meta.env.DEV),
 });
 

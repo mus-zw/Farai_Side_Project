@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, ExternalLink, Search } from 'lucide-react';
-import { CONTACT_EMAIL } from '../utils/site';
+import { CONTACT_EMAIL, LIVE_FITNESS_URL } from '../utils/site';
 import { GITHUB_URL, LINKEDIN_URL } from './hub/ContactCards';
 
 interface Command {
@@ -26,6 +26,7 @@ const COMMANDS: Command[] = [
   { id: 'email', label: `Email ${CONTACT_EMAIL}`, group: 'Links', keywords: 'mail contact', href: `mailto:${CONTACT_EMAIL}` },
   { id: 'linkedin', label: 'LinkedIn profile', group: 'Links', keywords: 'social', href: LINKEDIN_URL },
   { id: 'github', label: 'GitHub profile', group: 'Links', keywords: 'code repos', href: GITHUB_URL },
+  { id: 'fitness', label: 'Fitness Hub (live app)', group: 'Links', keywords: 'gym workout nutrition training app', href: LIVE_FITNESS_URL },
 ];
 
 /**

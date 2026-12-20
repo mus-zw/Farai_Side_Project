@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Sparkles, Terminal, Mail } from 'lucide-react';
+import { Menu, X, Sparkles, Terminal, Mail, ArrowUpRight } from 'lucide-react';
+import { FITNESS_BASE, FITNESS_IS_EXTERNAL } from '../utils/site';
 import { useDemoGate } from '../utils/demoGate';
 import { useFitnessGate } from '../utils/fitnessGate';
 import GlassControl from './GlassControl';
@@ -10,8 +11,10 @@ import ScrollProgress from './ScrollProgress';
 
 interface NavItem {
   name: string;
-  /** Route, optionally with a #section. */
+  /** Route, optionally with a #section, or a full URL when external. */
   to: string;
+  /** Another site: opens in a new tab. */
+  external?: boolean;
 }
 
 /**
@@ -29,7 +32,7 @@ export default function Navbar() {
     { name: 'Home', to: '/home' },
     { name: 'Projects', to: '/home#projects' },
     ...(demoLocked ? [] : [{ name: 'Demo', to: '/demo' }]),
-    ...(fitnessLocked ? [] : [{ name: 'Fitness Hub', to: '/fitness' }]),
+    ...(FITNESS_IS_EXTERNAL ? [{ name: 'Fitness Hub', to: FITNESS_BASE, external: true }] : fitnessLocked ? [] : [{ name: 'Fitness Hub', to: '/fitness' }]),
     { name: 'About', to: '/about' },
     { name: 'Contact', to: '/contact' },
   ];
@@ -85,6 +88,14 @@ export default function Navbar() {
           <nav aria-label="Main Navigation" className="hidden items-center gap-7 text-sm font-medium md:flex">
             {navLinks.map((item) => {
               const active = isActive(item);
+              if (item.external)
+                return (
+                  <a key={item.to} href={item.to} target="_blank" rel="noopener noreferrer" className="hidden items-center gap-1 whitespace-nowrap py-2 text-hub-muted transition-colors duration-200 hover:text-hub-fg xl:inline-flex" data-testid="nav-fitness">
+                    {item.name}
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                );
               return (
                 <Link
                   key={item.to}
@@ -132,6 +143,14 @@ export default function Navbar() {
             <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
               {navLinks.map((item) => {
                 const active = isActive(item);
+                if (item.external)
+                  return (
+                    <a key={item.to} href={item.to} target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)} className="flex min-h-[44px] w-full items-center gap-1.5 rounded-lg px-3 py-2 text-base font-medium text-hub-muted transition-colors hover:bg-hub-surface/60 hover:text-hub-fg">
+                      {item.name}
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  );
                 return (
                   <Link
                     key={item.to}

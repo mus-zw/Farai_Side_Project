@@ -11,7 +11,7 @@ interface Props extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
 export default function SiteLink({ to, children, ...rest }: Props) {
   if (to.external) {
     return (
-      <a href={to.href} rel="noopener" {...rest}>
+      <a href={to.href} target="_blank" rel="noopener noreferrer" {...rest}>
         {children}
       </a>
     );

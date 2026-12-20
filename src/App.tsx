@@ -28,7 +28,8 @@ import ProfileModal from './components/ProfileModal';
 import SpokeLayout from './components/SpokeLayout';
 import Privacy from './pages/Privacy';
 import NotFound from './pages/NotFound';
-import { APP_MODE } from './utils/site';
+import { APP_MODE, FITNESS_BASE, FITNESS_IS_EXTERNAL } from './utils/site';
+import ExternalRedirect from './components/ExternalRedirect';
 import { ThemeSync } from './utils/theme';
 import { GlassSync } from './utils/glass';
 
@@ -80,8 +81,11 @@ export default function App() {
       <GlassSync />
       <div className="isolate flex min-h-screen flex-col bg-hub-bg text-hub-muted font-sans selection:bg-[#32FF00] selection:text-[#0F1419]">
         <Routes>
+          {/* The Fitness Hub now lives on its own site: old portfolio /fitness links go there. */}
+          {FITNESS_IS_EXTERNAL && <Route path="/fitness/*" element={<ExternalRedirect base={FITNESS_BASE} />} />}
+
           {/* The fitness area is its own app: no portfolio navbar or footer. */}
-          {APP_MODE !== 'lab' && (
+          {APP_MODE !== 'lab' && !FITNESS_IS_EXTERNAL && (
             <Route
               path="/fitness"
               element={

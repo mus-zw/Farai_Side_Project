@@ -62,13 +62,13 @@ const PROJECTS: Project[] = [
   },
   {
     id: 'fitness',
-    kind: 'Product · standalone app',
+    kind: 'Product · live web app',
     title: 'Fitness Hub',
-    body: 'A Push/Pull/Legs logger with nutrition and trend tracking and an on-device Form Coach. Local-first with optional cloud sync, and no video ever leaves the device.',
-    stack: ['React', 'Dexie', 'Firebase', 'MediaPipe'],
+    body: 'A training and nutrition app: Push/Pull/Legs workout logging, calorie and macro targets, progress trends, an on-device Form Coach (camera video never leaves the phone) and a finder for gyms and trainers nearby. Works offline, with optional account sync and Google sign-in. Try it as a guest with sample data.',
+    stack: ['React', 'TypeScript', 'Dexie', 'Firebase', 'MediaPipe'],
     tags: ['web', 'cv'],
     link: { tool: 'fitness' },
-    cta: 'Open the Fitness app',
+    cta: 'Open Fitness Hub',
   },
 ];
 
@@ -83,7 +83,7 @@ export default function ProjectsGrid() {
     <section id="projects" className="mx-auto max-w-7xl scroll-mt-24 space-y-8 px-4 sm:px-6 lg:px-8" data-testid="case-studies">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <SectionHeading eyebrow="Projects" title="Featured work">
-          Research and the products I've built from it. The two apps are finished and tested, and launching soon.
+          Research and the products I've built from it. Fitness Hub is live; the Auto-Labeler is finished and launching soon.
         </SectionHeading>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
           {FILTERS.map((f) => (
@@ -117,6 +117,15 @@ export default function ProjectsGrid() {
               <h3 className="mt-1 flex flex-wrap items-center gap-2 font-display text-lg font-bold text-hub-fg">
                 {p.title}
                 {'tool' in p.link && <LaunchBadge product={p.link.tool === 'lab' ? 'demo' : 'fitness'} />}
+                {'tool' in p.link && !locked && p.link.tool === 'fitness' && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-hub-accent/40 bg-hub-accent/10 px-2.5 py-1 text-[11px] font-bold leading-none text-hub-accent" data-testid="live-badge">
+                    <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#32FF00] opacity-70" />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#32FF00]" />
+                    </span>
+                    Live
+                  </span>
+                )}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-hub-muted">{p.body}</p>
               <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Built with">

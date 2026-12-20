@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useDemoGate } from '../utils/demoGate';
 import { Github, Linkedin, Mail, GraduationCap, MapPin } from 'lucide-react';
+import { FITNESS_BASE, FITNESS_IS_EXTERNAL } from '../utils/site';
 
 export default function Footer() {
   // Only link to the demo once visitors can open it.
@@ -54,6 +55,14 @@ export default function Footer() {
                   Projects (Auto-Labeler &amp; Fitness Hub)
                 </Link>
               </li>
+              {FITNESS_IS_EXTERNAL && (
+                <li>
+                  <a href={FITNESS_BASE} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 py-1 text-hub-muted transition-colors hover:text-hub-accent" data-testid="footer-fitness">
+                    Fitness Hub (live app) <span aria-hidden="true">↗</span>
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+              )}
               {!demoLocked && (
                 <li>
                   <Link to="/demo" className="text-hub-muted hover:text-hub-fg transition-colors inline-block py-1" data-testid="footer-demo">

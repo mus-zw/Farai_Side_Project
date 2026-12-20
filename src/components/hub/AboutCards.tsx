@@ -14,7 +14,7 @@ const NUMBERS = [
   { value: '2', label: 'Accepted papers', note: 'SATNAC & SACAIR 2026' },
   { value: '16', label: 'Camera sites', note: 'in my thesis data' },
   { value: '50+', label: 'Students tutored', note: 'Rhodes CS & IS' },
-  { value: '2', label: 'Apps built', note: 'Auto-Labeler, Fitness Hub' },
+  { value: '2', label: 'Apps built', note: 'Fitness Hub (live), Auto-Labeler' },
 ];
 
 /** "About me" as a card grid: one main bio card, three short fact cards, then a row of numbers. */
