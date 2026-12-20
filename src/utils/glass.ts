@@ -1,9 +1,12 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { useLocation } from 'react-router-dom';
 import { isUnthemedPath } from './theme';
+import { deviceGlass, isAppleDevice } from './device';
 
 /**
- * The "liquid glass" level, 0 to 100, chosen by the visitor and kept on this device.
+ * The "liquid glass" level, 0 to 100. On Apple devices (iPhone, iPad, Mac) it follows the device's
+ * settings (see deviceGlass) and there is no control. Elsewhere (Android, Windows, ...) the visitor
+ * chooses it and it is kept on this device.
  * 0 turns the effect off (solid cards, as before). Higher values blur more, let more of the
  * background through, and brighten the glass edge and sheen, like iOS's Clear glass.
  *
@@ -18,6 +21,12 @@ export const GLASS_PRESETS = [
   { label: 'Regular', value: 60 },
   { label: 'Clear', value: 90 },
 ] as const;
+
+/** True on Apple devices: the level follows the device and the control is hidden. */
+export const GLASS_AUTO = typeof navigator !== 'undefined' && isAppleDevice(navigator.userAgent, navigator.platform);
+
+const mq = (q: string) => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(q).matches;
+const autoLevel = () => deviceGlass({ reducedTransparency: mq('(prefers-reduced-transparency: reduce)'), moreContrast: mq('(prefers-contrast: more)') }, GLASS_DEFAULT);
 
 const listeners = new Set<() => void>();
 
@@ -36,9 +45,20 @@ function read(): number {
   }
 }
 
-let current = typeof window === 'undefined' ? GLASS_DEFAULT : read();
+let current = typeof window === 'undefined' ? GLASS_DEFAULT : GLASS_AUTO ? autoLevel() : read();
+
+// On Apple devices, follow accessibility changes live.
+if (GLASS_AUTO && typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+  for (const q of ['(prefers-reduced-transparency: reduce)', '(prefers-contrast: more)']) {
+    window.matchMedia(q).addEventListener?.('change', () => {
+      current = autoLevel();
+      listeners.forEach((l) => l());
+    });
+  }
+}
 
 export function setGlass(v: number) {
+  if (GLASS_AUTO) return;
   current = clamp(v);
   try {
     localStorage.setItem(GLASS_KEY, String(current));

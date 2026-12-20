@@ -6,7 +6,6 @@ import { useDemoGate } from '../utils/demoGate';
 import { useFitnessGate } from '../utils/fitnessGate';
 import GlassControl from './GlassControl';
 import CommandPalette from './CommandPalette';
-import ThemeToggle from './ThemeToggle';
 import ScrollProgress from './ScrollProgress';
 
 interface NavItem {
@@ -114,7 +113,6 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <CommandPalette className="inline-flex" />
             <GlassControl className="hidden md:block" />
-            <ThemeToggle />
             <Link
               to={cta.to}
               data-testid="nav-cta"

@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#0F1419" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Farai B Musariri — Computer Vision & AI</title>
@@ -15,17 +16,28 @@
     <meta property="og:image:alt" content="Output of Farai B Musariri's in-browser object detector on a street scene" />
     <meta name="twitter:image" content="https://farai-side-project.vercel.app/demo-preview/urban_traffic_detected.jpg" />
     <script>
-      // Keep in step with src/utils/theme.ts (same key, same unthemed routes).
+      // Keep in step with src/utils/theme.ts: light or dark follows the device; demo/fitness stay dark.
+      var themed = !/^\/(demo|fitness)(\/|$)/.test(location.pathname);
       try {
-        if (localStorage.getItem('hub-theme') === 'light' && !/^\/(demo|fitness)(\/|$)/.test(location.pathname)) {
+        if (themed && window.matchMedia && !window.matchMedia('(prefers-color-scheme: dark)').matches) {
           document.documentElement.setAttribute('data-theme', 'light');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F4F7F3');
         }
       } catch (e) {}
-      // Keep in step with src/utils/glass.ts (same key, default and maths).
+      // Keep in step with src/utils/glass.ts and device.ts: Apple devices follow their accessibility
+      // settings; other devices use the saved level (default 60).
       try {
-        if (!/^\/(demo|fitness)(\/|$)/.test(location.pathname)) {
-          var raw = localStorage.getItem('hub-glass');
-          var g = raw === null ? 60 : Math.max(0, Math.min(100, Math.round(Number(raw) || 0)));
+        if (themed) {
+          var ua = navigator.userAgent;
+          var apple = !/Android/i.test(ua) && (ua ? /iPhone|iPad|iPod|Macintosh|Mac OS X/i.test(ua) : /^(Mac|iPhone|iPad|iPod)/i.test(navigator.platform || ''));
+          var mm = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
+          var g;
+          if (apple) {
+            g = mm('(prefers-reduced-transparency: reduce)') ? 0 : mm('(prefers-contrast: more)') ? 30 : 60;
+          } else {
+            var raw = localStorage.getItem('hub-glass');
+            g = raw === null ? 60 : Math.max(0, Math.min(100, Math.round(Number(raw) || 0)));
+          }
           if (g > 0) {
             var r = document.documentElement;
             r.setAttribute('data-glass', '');

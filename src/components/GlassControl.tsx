@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Droplets } from 'lucide-react';
-import { GLASS_PRESETS, setGlass, useGlass } from '../utils/glass';
+import { GLASS_AUTO, GLASS_PRESETS, setGlass, useGlass } from '../utils/glass';
 
 function GlassPanel() {
   const level = useGlass();
@@ -61,9 +61,14 @@ function GlassPanel() {
 
 /**
  * Lets the visitor pick how much "liquid glass" the site uses. A droplet button with a popover on
- * larger screens; `inline` renders the panel directly (used in the phone menu).
+ * larger screens; `inline` renders the panel directly (used in the phone menu). Not shown on Apple
+ * devices, where the level follows the device's own settings.
  */
-export default function GlassControl({ inline = false, className = '' }: { inline?: boolean; className?: string }) {
+export default function GlassControl(props: { inline?: boolean; className?: string }) {
+  return GLASS_AUTO ? null : <GlassControlInner {...props} />;
+}
+
+function GlassControlInner({ inline = false, className = '' }: { inline?: boolean; className?: string }) {
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
   const level = useGlass();
