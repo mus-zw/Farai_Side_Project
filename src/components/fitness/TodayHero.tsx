@@ -6,6 +6,7 @@ import { weekStartOf } from '../../utils/fitnessMath';
 import { db, getDraft, sessionsNewestFirst, useLive } from '../../utils/fitnessDb';
 import { useFitness } from './FitnessProvider';
 import SyncChip from './SyncChip';
+import { useFitnessAuth } from './FitnessAuthProvider';
 
 const NO_SESSIONS: Session[] = [];
 const NO_MEALS: Meal[] = [];
@@ -62,6 +63,7 @@ function completion(totals: { kcal: number; protein: number; carbs: number; fat:
  */
 export default function TodayHero() {
   const { settings, athlete } = useFitness();
+  const { status: authStatus } = useFitnessAuth();
   const navigate = useNavigate();
   const today = toISODate();
   const sessions = useLive(sessionsNewestFirst, [], NO_SESSIONS);
@@ -100,7 +102,8 @@ export default function TodayHero() {
   const doneThisWeek = week.filter((d) => d.done).length;
   const plannedThisWeek = plannedDaysPerWeek(settings.schedule);
 
-  const name = athlete && athlete.mode !== 'guest' ? displayName(athlete.name) : '';
+  // Only a signed-in account is greeted by name; signed out (or no cloud) gets a plain greeting.
+  const name = authStatus === 'signedIn' && athlete && athlete.mode !== 'guest' ? displayName(athlete.name) : '';
   const nothingToday = todaysMeals.length === 0 && !doneToday && !inProgress;
 
   return (
@@ -110,7 +113,7 @@ export default function TodayHero() {
           <div>
             <h2 className="f-h" data-testid="greeting">
               {greetingFor(new Date().getHours())}
-              {name ? `, ${name}` : ''}
+              {name ? `, ${name}` : '!'}
             </h2>
             <p className="f-small">{new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
           </div>

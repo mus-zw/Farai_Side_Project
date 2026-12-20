@@ -1,9 +1,9 @@
 import { Suspense, useEffect } from 'react';
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom';
-import { Home, CalendarCheck, Dumbbell, LineChart, LogIn, Utensils } from 'lucide-react';
-import { displayName } from '../../utils/fitness';
+import { Home, CalendarCheck, Dumbbell, LineChart, Utensils } from 'lucide-react';
+import AccountMenu from './AccountMenu';
 import { FitnessProvider, useFitness } from './FitnessProvider';
-import { FitnessAuthProvider, useFitnessAuth } from './FitnessAuthProvider';
+import { FitnessAuthProvider } from './FitnessAuthProvider';
 import RestTimerBar from './RestTimerBar';
 import UndoBar from './UndoBar';
 import { FitnessTheme } from './FitnessTheme';
@@ -11,8 +11,6 @@ import { registerFitnessOffline } from '../../utils/offline';
 import Onboarding from './Onboarding';
 import SiteLink from '../SiteLink';
 import { isStandalone, linkTo } from '../../utils/site';
-import { fitnessStatus } from '../../utils/entitlements';
-import { useEntitlements } from '../../utils/useEntitlements';
 
 const TABS = [
   { to: '/fitness', label: 'Today', Icon: CalendarCheck, end: true },
@@ -32,10 +30,7 @@ const TITLES: Record<string, string> = {
 
 /** One-click Portfolio, the current view, and the active athlete. */
 function AppBar() {
-  const { athlete } = useFitness();
   const { pathname } = useLocation();
-  const pro = fitnessStatus(useEntitlements()).active;
-  const { status: authStatus, sync, user } = useFitnessAuth();
   const title = TITLES[pathname.replace(/\/+$/, '') || '/fitness'] ?? 'Fitness Hub';
   // A standalone fitness site with no hub URL configured has no portfolio to go back to.
   const hub = linkTo('hub');
@@ -60,29 +55,7 @@ function AppBar() {
         </h1>
       </div>
       <div className="f-top-right">
-        {authStatus === 'signedOut' && !pathname.startsWith('/fitness/auth') && (
-          <Link to="/fitness/auth" state={{ from: pathname }} className="f-btn" style={{ minHeight: 36, padding: '0 10px', fontSize: 12 }} data-testid="header-signin" aria-label="Sign in or create an account to sync your data">
-            <LogIn className="h-4 w-4" aria-hidden="true" /> Sign in
-          </Link>
-        )}
-        {athlete ? (
-        <Link to="/fitness/profile" className="f-athlete" data-testid="athlete-chip" aria-label={`Profile: ${displayName(athlete.name)}${athlete.mode === 'guest' ? ' (guest)' : ''}`}>
-          <span className="f-avatar" aria-hidden="true">
-            {displayName(athlete.name).charAt(0)}
-          </span>
-          {athlete.mode === 'guest' ? <span className="f-guesttag">Guest</span> : <span className="f-athlete-name">{displayName(athlete.name)}</span>}
-          {pro && <span className="f-guesttag" style={{ color: 'var(--f-accent)', borderColor: 'var(--f-accent)' }} data-testid="pro-badge">Pro</span>}
-          {authStatus === 'signedIn' && (
-            <span
-              className="h-2 w-2 shrink-0 rounded-full"
-              style={{ background: sync.phase === 'error' ? 'var(--f-bad)' : sync.phase === 'syncing' ? 'var(--f-gold)' : 'var(--f-good)' }}
-              title={`Cloud sync: ${user?.email ?? 'signed in'} (${sync.phase})`}
-              data-testid="sync-dot"
-              data-phase={sync.phase}
-            />
-          )}
-        </Link>
-        ) : null}
+        <AccountMenu pathname={pathname} />
       </div>
     </header>
   );

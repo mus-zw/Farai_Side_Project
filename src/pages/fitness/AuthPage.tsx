@@ -29,6 +29,11 @@ export default function AuthPage() {
       <Link to={back} className="f-btn w-full" style={{ minHeight: 44 }} data-testid="auth-skip">
         Continue on this device
       </Link>
+      <p className="f-small text-center">
+        <Link to="/fitness/profile" className="f-accent hover:underline" data-testid="auth-profile">
+          Profile &amp; targets
+        </Link>
+      </p>
     </div>
   );
 }
