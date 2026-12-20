@@ -35,12 +35,12 @@ export default function Home() {
             </h1>
 
             <p className="text-lg font-medium leading-relaxed text-white sm:text-xl">
-              Building smart systems that see and understand. MSc researcher in small-object detection and domain adaptation.
+              I build computer vision models and the software that runs them. Full-time MSc researcher in small-object detection and cross-site generalisation.
             </p>
 
             <div className="rounded-xl border-l-4 border-[#32FF00] bg-[#16213E]/60 p-4 text-sm text-[#CCCCCC]">
               <p className="font-medium text-white">
-                "I design models that find tiny things in crowded pictures. Currently focused on African penguin monitoring."
+                "I work on models that find tiny things in crowded pictures. Right now: counting penguins at camera sites the model has never seen."
               </p>
             </div>
 
@@ -64,8 +64,8 @@ export default function Home() {
                 <p className="mt-1 text-xs text-[#CCCCCC]">Micro Target Detection</p>
               </div>
               <div>
-                <span className="font-mono text-2xl font-bold tabular-nums text-white sm:text-3xl">2x</span>
-                <p className="mt-1 text-xs text-[#CCCCCC]">Peer Papers (2024)</p>
+                <span className="font-mono text-2xl font-bold tabular-nums text-white sm:text-3xl">2</span>
+                <p className="mt-1 text-xs text-[#CCCCCC]">Accepted papers (SATNAC & SACAIR 2026)</p>
               </div>
               <div>
                 <span className="font-mono text-2xl font-bold tabular-nums text-white sm:text-3xl">Real-Time</span>
@@ -102,14 +102,14 @@ export default function Home() {
               <span className="text-xs font-bold uppercase tracking-wider text-[#32FF00]">About The Researcher</span>
               <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">Rigor Meets Working Code</h2>
               <p className="text-base leading-relaxed text-[#CCCCCC] sm:text-lg">
-                "I'm a computer science researcher and developer based in South Africa, passionate about computer vision and machine learning. My work centers on detecting small objects in dense, challenging environments—think counting hundreds of penguins in aerial colony photos. I combine academic rigor with practical problem-solving."
+                "I'm a computer science researcher and developer in South Africa, working on computer vision and machine learning. My research is about detecting small objects in crowded scenes, such as counting penguins in Antarctic camera-trap images. I also build full-stack web apps, including the in-browser detector on this site. I'm open to graduate and junior roles in software engineering, data and ML/computer vision."
               </p>
             </div>
             <div className="shrink-0 space-y-1.5 rounded-xl border border-[#16213E] bg-[#0F1419] p-4 font-mono text-xs">
               <div className="font-bold text-white">Farai B Musariri</div>
-              <div className="text-white">MSc Candidate (2025)</div>
+              <div className="text-white">MSc Computer Science (full-time)</div>
               <div className="text-[#CCCCCC]">Rhodes University, ZA</div>
-              <div className="pt-1 text-[11px] text-[#32FF00]">SATNAC & SACAIR Author</div>
+              <div className="pt-1 text-[11px] text-[#32FF00]">SATNAC & SACAIR 2026 (accepted)</div>
             </div>
           </div>
         </div>
@@ -168,17 +168,20 @@ export default function Home() {
             <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#32FF00]/40 bg-[#32FF00]/10 text-[#32FF00]">
               <Target className="h-6 w-6" aria-hidden="true" />
             </div>
-            <span className="rounded-full border border-slate-500 bg-slate-800 px-3 py-1 font-mono text-xs font-semibold text-white">Published SATNAC & SACAIR 2024</span>
+            <span className="rounded-full border border-slate-500 bg-slate-800 px-3 py-1 font-mono text-xs font-semibold text-white">MSc thesis · in progress</span>
           </div>
           <div className="space-y-2">
             <h2 className="font-display text-2xl font-bold text-white">Small-Object Detection Research</h2>
-            <p className="text-sm font-medium text-[#32FF00]">Domain-adaptive detection for African penguins</p>
+            <p className="text-sm font-medium text-[#32FF00]">Counting penguins at camera sites the model has never seen</p>
             <p className="text-sm leading-relaxed text-[#CCCCCC]">
-              Investigating Non-Maximum Suppression (NMS) vs End-to-End Decoding strategies for counting endangered African penguins in dense aerial colony surveys. Evaluates model robustness against extreme clustering, occlusions, and severe distribution shifts across coastal habitats.
+              My thesis trains a penguin detector on some Antarctic Penguin Watch camera sites and tests how well it counts at sites it has never seen. So far the error tracks how small the penguins appear (camera distance) more than where the camera is, so I'm measuring how few labelled frames from a new camera it takes to close the gap.
+            </p>
+            <p className="text-sm leading-relaxed text-[#CCCCCC]">
+              Before this, I co-wrote two papers accepted at SATNAC 2026 and SACAIR 2026, comparing NMS-based detectors with end-to-end decoding (RF-DETR) for dense small objects.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            {['PyTorch', 'YOLOv8', 'Domain Adaptation', 'Aerial Imagery', 'NMS vs End-to-End'].map((t) => (
+            {['PyTorch', 'YOLO11', 'Cross-site generalisation', 'Few-shot labelling', 'FiftyOne', 'Weights & Biases'].map((t) => (
               <span key={t} className="rounded-lg border border-[#16213E] bg-[#0F1419] px-2.5 py-1 font-mono text-xs text-[#CCCCCC]">
                 {t}
               </span>
@@ -202,7 +205,7 @@ export default function Home() {
           <span className="text-xs font-bold uppercase tracking-wider text-[#32FF00]">Proficiencies & Stack</span>
           <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Technical tooling & competencies</h2>
           <p className="text-sm text-[#CCCCCC]">
-            Computer vision AI/ML, multi-paradigm programming, full-stack web, databases, and enterprise IT infrastructure.
+            Computer vision and machine learning, full-stack web, databases and IT support.
           </p>
         </div>
         <SkillsSection layout="comprehensive" showFilter={false} />

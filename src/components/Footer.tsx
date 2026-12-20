@@ -125,7 +125,7 @@ export default function Footer() {
           <div className="flex items-center gap-2">
             <span className="font-mono text-[11px] text-[#32FF00]">MSc Research Edition</span>
             <span>·</span>
-            <span>SATNAC & SACAIR 2024</span>
+            <span>SATNAC & SACAIR 2026</span>
           </div>
         </div>
       </div>

@@ -24,7 +24,7 @@ export default function About() {
         {/* Authentic Summary */}
         <div className="rounded-2xl border-l-4 border-t border-b border-r border-[#32FF00] bg-[#16213E]/60 p-6 sm:p-8 space-y-4 shadow-xl lime-glow">
           <p className="text-base sm:text-lg text-white leading-relaxed font-normal">
-            "I'm an MSc Computer Science candidate at Rhodes University, researching small-object detection and domain adaptation. My academic background spans computer science and information systems. I'm drawn to problems at the intersection of ML research and practical engineering."
+            "I'm a full-time MSc Computer Science student at Rhodes University, researching how penguin detectors trained on some camera sites hold up at sites they have never seen. My background spans computer science and information systems, and I build full-stack web apps alongside my research. I'm open to graduate and junior roles in software engineering, data and ML/computer vision."
           </p>
           <div className="flex flex-wrap gap-y-2 gap-x-6 text-xs text-[#CCCCCC] pt-2 border-t border-[#16213E]">
             <span className="flex items-center gap-1.5 text-white">
@@ -58,7 +58,7 @@ export default function About() {
             </h2>
           </div>
           <span className="text-xs font-mono text-[#32FF00] bg-[#32FF00]/10 px-3 py-1 rounded-full border border-[#32FF00]/30 w-fit">
-            SATNAC 2024 · SACAIR 2024
+            SATNAC 2026 · SACAIR 2026
           </span>
         </div>
 
@@ -66,7 +66,7 @@ export default function About() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <span className="text-xs font-mono font-semibold text-[#32FF00] uppercase tracking-wider">
-                Conference Papers · 2024
+                Conference Papers · 2026 · Accepted
               </span>
               <h3 className="font-display text-xl sm:text-2xl font-bold text-white mt-1">
                 "NMS vs End-to-End Decoding for Small-Object Detection in Aerial Imagery"
@@ -74,10 +74,10 @@ export default function About() {
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <span className="rounded-lg bg-[#0F1419] border border-[#32FF00]/40 px-3 py-1.5 text-xs font-mono text-[#32FF00]">
-                SATNAC 2024
+                SATNAC 2026
               </span>
               <span className="rounded-lg bg-[#0F1419] border border-[#32FF00]/40 px-3 py-1.5 text-xs font-mono text-[#32FF00]">
-                SACAIR 2024
+                SACAIR 2026
               </span>
             </div>
           </div>
@@ -87,15 +87,15 @@ export default function About() {
               <strong className="text-white">Problem Statement:</strong> Automated census and counting of endangered African penguins (<em>Spheniscus demersus</em>) in dense aerial drone surveys across natural coastal colonies.
             </p>
             <p>
-              <strong className="text-white">Investigation:</strong> Compared conventional anchor-based and anchor-free one-stage detectors relying on Non-Maximum Suppression (NMS) against transformer-style end-to-end set prediction decoding (e.g. RT-DETR) under extreme cluster density, overlapping bounds, and small target footprints (~20 pixels).
+              <strong className="text-white">Investigation:</strong> Compared conventional anchor-based and anchor-free one-stage detectors relying on Non-Maximum Suppression (NMS) against transformer-style end-to-end set prediction decoding (RF-DETR) under extreme cluster density, overlapping bounds, and small target footprints (~20 pixels).
             </p>
             <p>
-              <strong className="text-white">Status & Direction:</strong> Ongoing research and continuous improvement towards self-supervised domain adaptation across distinct colony islands and shifting camera altitudes.
+              <strong className="text-white">Status:</strong> Accepted at SATNAC 2026 and SACAIR 2026. This work uses a separate dataset from my MSc thesis, described below.
             </p>
           </div>
 
           <div className="pt-2 flex flex-wrap gap-2 text-xs font-mono">
-            {['African Penguin Monitoring', 'NMS vs End-to-End', 'Aerial UAV Imagery', 'YOLOv8', 'RT-DETR', 'Small Object Recall'].map((tag) => (
+            {['African Penguin Monitoring', 'NMS vs End-to-End', 'Aerial UAV Imagery', 'YOLOv8', 'RF-DETR', 'Small Object Recall'].map((tag) => (
               <span key={tag} className="rounded-md border border-[#16213E] bg-[#0F1419] px-2.5 py-1 text-[#CCCCCC]">
                 {tag}
               </span>
@@ -108,10 +108,10 @@ export default function About() {
       <section id="project" className="space-y-6 scroll-mt-24">
         <div className="border-b border-[#16213E] pb-4">
           <span className="text-xs font-bold uppercase tracking-wider text-[#32FF00]">
-            Flagship Engineering Project
+            Current MSc Thesis · Supervised by Prof. Dane Brown
           </span>
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-white mt-1">
-            African Penguin Detection & Monitoring
+            Penguin Counting at Unseen Camera Sites
           </h2>
         </div>
 
@@ -119,35 +119,35 @@ export default function About() {
           <div className="lg:col-span-8 rounded-2xl border-l-4 border-[#32FF00] border-t border-b border-r border-[#16213E] bg-[#16213E]/50 p-6 sm:p-8 space-y-6">
             <div className="space-y-3">
               <h3 className="font-display text-xl font-bold text-white">
-                Domain-Adaptive Detection System for Wildlife Conservation
+                Cross-site generalisation of penguin detection and counting
               </h3>
               <p className="text-sm text-[#CCCCCC] leading-relaxed">
-                African penguins are an endangered seabird species whose populations have plummeted. Traditional manual ground counts are labor-intensive, disturb breeding nests, and struggle with colony scale. Aerial drone photography allows rapid coverage, but automating counts requires computer vision models capable of discerning tiny birds against complex granite rocks and shadowed sand.
+                Penguin Watch has fixed cameras at colonies across Antarctica. A detector trained on some of those cameras usually works well there, but counts get worse at cameras it has never seen. My thesis measures how much worse, finds out why, and tests what closes the gap.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div className="rounded-xl border border-[#16213E] bg-[#0F1419] p-4 space-y-2">
                 <span className="text-xs font-bold text-[#32FF00] uppercase tracking-wider">
-                  Real-World Challenges
+                  What makes it hard
                 </span>
                 <ul className="text-xs text-[#CCCCCC] space-y-1.5 list-disc list-inside">
-                  <li>Small objects: individual penguins span only ~20–30 pixels</li>
-                  <li>Dense clustering and inter-object occlusions in huddles</li>
-                  <li>Steep aerial perspective distortion</li>
-                  <li>Severe domain shift between rocky vs sandy colonies</li>
+                  <li>Distant cameras: penguins only a few pixels across</li>
+                  <li>Dense huddles where birds overlap</li>
+                  <li>Night infrared frames where rocks look like penguins</li>
+                  <li>Near-duplicate frames from fixed cameras, so data is split by time, not by image</li>
                 </ul>
               </div>
 
               <div className="rounded-xl border border-[#16213E] bg-[#0F1419] p-4 space-y-2">
                 <span className="text-xs font-bold text-[#32FF00] uppercase tracking-wider">
-                  Conservation Impact
+                  What I've found so far
                 </span>
                 <ul className="text-xs text-[#CCCCCC] space-y-1.5 list-disc list-inside">
-                  <li>Reduces manual survey duration from days to minutes</li>
-                  <li>Zero physical disturbance to vulnerable breeding birds</li>
-                  <li>Auditable visual bounding box records for biologists</li>
-                  <li>Repeatable population density tracking over seasons</li>
+                  <li>Error tracks how small penguins appear (camera distance) more than location</li>
+                  <li>Adding empty night frames to training cuts false positives sharply</li>
+                  <li>Higher resolution, scale augmentation and a small-object head don't fix distant cameras</li>
+                  <li>Now testing how few labelled frames from a new camera close the gap</li>
                 </ul>
               </div>
             </div>
@@ -157,7 +157,7 @@ export default function About() {
                 to="/demo?sample=african-penguins"
                 className="btn-lime inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-bold shadow-md"
               >
-                <span>Test African Penguin Sample In Demo</span>
+                <span>Try a penguin sample in the browser demo</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
@@ -170,12 +170,13 @@ export default function About() {
               Engineering Takeaway
             </h4>
             <p className="text-xs text-[#CCCCCC] leading-relaxed">
-              "This project shows an understanding of real-world constraints. Benchmarking on standard COCO datasets is useful, but real deployment requires handling weather changes, camera altitude variations, and edge processing speed."
+              "A model that scores well on its own validation set can still fail somewhere new. I test on sites the model has never seen, and I report error per site rather than one average."
             </p>
             <div className="border-t border-[#16213E] pt-3 text-xs text-[#999999] font-mono space-y-1">
-              <div>Domain: Remote Sensing & Ecology</div>
-              <div>Framework: PyTorch / Ultralytics</div>
-              <div>Primary Metric: F1-score @ IoU 0.5</div>
+              <div>Data: Penguin Watch, 16 Antarctic sites</div>
+              <div>Model: YOLO11 segmentation (Ultralytics, PyTorch)</div>
+              <div>Metrics: counting MAE per site, false positives on empty frames</div>
+              <div>Tooling: FiftyOne, Weights & Biases</div>
             </div>
           </div>
         </div>
@@ -193,7 +194,7 @@ export default function About() {
             </h2>
           </div>
           <span className="text-xs font-mono text-[#32FF00] bg-[#32FF00]/10 px-3 py-1 rounded-full border border-[#32FF00]/30 w-fit">
-            AI/ML · Polyglot Dev · Systems & IT
+            AI/ML · Full-Stack · Data · IT
           </span>
         </div>
 
@@ -273,15 +274,15 @@ export default function About() {
           </div>
 
           <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
-            Practical Rigor Over Corporate-Speak
+            Honest Results, Working Code
           </h3>
 
           <p className="text-base sm:text-lg text-white font-medium leading-relaxed">
-            "I believe the best ML systems are built with both rigor and practicality. Academic theory matters, but so does working code. I'm interested in problems that matter."
+            "Good ML work needs both careful evaluation and code that actually runs. I'd rather show where a model fails than report one flattering number."
           </p>
 
           <p className="text-xs sm:text-sm text-[#CCCCCC] leading-relaxed">
-            Whether building loss functions for tiny objects or ensuring a client's web app runs smoothly with low latency, I care about genuine utility. I prefer being honest about model limitations, failure cases, and real-world hurdles rather than overpromising.
+            Whether I'm working out why a detector misses distant penguins or keeping a web app fast on a phone, I care about what actually works. I prefer being honest about model limitations, failure cases, and real-world hurdles rather than overpromising.
           </p>
         </div>
       </section>
@@ -290,10 +291,10 @@ export default function About() {
       <section className="rounded-2xl border border-[#16213E] bg-[#0F1419] p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
         <div className="space-y-1 text-center sm:text-left">
           <h3 className="font-display text-xl font-bold text-white">
-            Looking for collaboration or technical inquiries?
+            Hiring, or want to collaborate?
           </h3>
           <p className="text-xs text-[#CCCCCC]">
-            Reach out regarding computer vision research, machine learning engineering, or data science.
+            I'm open to graduate and junior roles in software engineering, data and ML/computer vision, and to research collaboration.
           </p>
         </div>
         <Link

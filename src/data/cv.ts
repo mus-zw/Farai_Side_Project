@@ -24,9 +24,9 @@ export const EDUCATION: EducationEntry[] = [
     degree: 'MSc Computer Science',
     institution: 'Rhodes University, Grahamstown, South Africa',
     period: '2025 – Present',
-    focus: 'Thesis: Small-object detection and domain adaptation in dense environments',
+    focus: 'Full-time · Thesis: cross-site generalisation of penguin detection and counting',
     details:
-      'Focused on counting African penguins in dense aerial colony photos, addressing micro-target localization (~20px) under varying natural substrates, occlusions, and illumination.',
+      'How well a penguin detector trained on some Antarctic Penguin Watch camera sites counts penguins at sites it has never seen, and what closes the gap. Supervised by Prof. Dane Brown.',
   },
   {
     degree: 'BSc Honours in Information Systems',
