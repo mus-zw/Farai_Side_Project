@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, FileText, Mail, ScanLine } from 'lucide-react';
-import ParticleField from './ParticleField';
 import TechMarquee from './TechMarquee';
 import { PREVIEW_ITEMS } from '../../data/demoPreview';
 
@@ -25,7 +24,6 @@ export default function Hero() {
       />
       <div aria-hidden="true" className="float-slow pointer-events-none absolute -top-40 left-1/2 -z-10 h-[480px] w-[720px] -translate-x-1/2 rounded-full bg-hub-accent/10 blur-3xl" />
       <div aria-hidden="true" className="float-slow pointer-events-none absolute -bottom-32 -right-24 -z-10 h-80 w-80 rounded-full bg-hub-accent-2/10 blur-3xl [animation-delay:-3s]" />
-      <ParticleField className="absolute inset-0 -z-10 h-full w-full" />
 
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 pb-8 pt-12 sm:px-6 md:pt-20 lg:grid-cols-12 lg:px-8">
         <div className="space-y-7 lg:col-span-7">

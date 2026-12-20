@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Outlet, Navigate, useLocation } from 'react-router-dom';
+import SpaceBackground from './components/hub/SpaceBackground';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Toast, { ToastMessage } from './components/Toast';
@@ -74,7 +75,7 @@ export default function App() {
     <EntitlementProvider>
       <ScrollHandler />
       <ThemeSync />
-      <div className="flex min-h-screen flex-col bg-hub-bg text-hub-muted font-sans selection:bg-[#32FF00] selection:text-[#0F1419]">
+      <div className="isolate flex min-h-screen flex-col bg-hub-bg text-hub-muted font-sans selection:bg-[#32FF00] selection:text-[#0F1419]">
         <Routes>
           {/* The fitness area is its own app: no portfolio navbar or footer. */}
           {APP_MODE !== 'lab' && (
@@ -105,6 +106,7 @@ export default function App() {
             <Route
               element={
                 <>
+                  <SpaceBackground />
                   <Navbar />
                   <main className="flex-1">
                     <Outlet />

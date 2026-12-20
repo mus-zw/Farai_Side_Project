@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, Briefcase, Compass, FlaskConical, Github, GraduationCap, Linkedin, Mail, MapPin, Search, Sparkles, Target } from 'lucide-react';
-import ParticleField from '../components/hub/ParticleField';
 import SectionHeading from '../components/hub/SectionHeading';
 import SkillGroups from '../components/hub/SkillGroups';
 import ExperienceTimeline from '../components/hub/ExperienceTimeline';
@@ -68,7 +67,6 @@ export default function About() {
         />
         <div aria-hidden="true" className="float-slow pointer-events-none absolute -top-40 left-1/3 -z-10 h-[420px] w-[640px] rounded-full bg-hub-accent/10 blur-3xl" />
         <div aria-hidden="true" className="float-slow pointer-events-none absolute -bottom-32 right-0 -z-10 h-72 w-72 rounded-full bg-hub-accent-2/10 blur-3xl [animation-delay:-3s]" />
-        <ParticleField className="absolute inset-0 -z-10 h-full w-full" />
 
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 pb-8 pt-12 sm:px-6 md:pt-20 lg:grid-cols-12 lg:px-8">
           <div className="space-y-7 lg:col-span-7">

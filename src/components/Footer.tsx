@@ -6,7 +6,7 @@ export default function Footer() {
   // Only link to the demo once visitors can open it.
   const demoLocked = useDemoGate().badge;
   return (
-    <footer className="border-t border-hub-line bg-hub-deep py-12 text-sm text-hub-muted">
+    <footer className="border-t border-hub-line bg-hub-deep/85 py-12 backdrop-blur-sm text-sm text-hub-muted">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           {/* Column 1: Info */}
