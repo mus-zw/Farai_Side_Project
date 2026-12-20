@@ -96,21 +96,21 @@ export default function Contact({ onNotify }: ContactProps) {
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-12">
       {/* 1. Header & Opportunity Statement */}
       <section className="space-y-4 max-w-4xl">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#32FF00]/40 bg-[#16213E]/80 px-3.5 py-1 text-xs font-semibold text-[#32FF00]">
+        <div className="inline-flex items-center gap-2 rounded-full border border-hub-accent/40 bg-hub-surface/80 px-3.5 py-1 text-xs font-semibold text-hub-accent">
           <span className="h-2 w-2 rounded-full bg-[#32FF00] shadow-[0_0_8px_#32FF00]" />
           <span>Opportunities & Collaborations</span>
         </div>
 
-        <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
+        <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-hub-fg">
           Get In Touch
         </h1>
 
         {/* Personalized Message from User Brief */}
-        <div className="rounded-2xl border-l-4 border-t border-b border-r border-[#32FF00] bg-[#16213E]/60 p-6 sm:p-8 space-y-3 shadow-xl lime-glow">
-          <p className="text-base sm:text-lg text-white font-medium leading-relaxed">
+        <div className="rounded-2xl border-l-4 border-t border-b border-r border-hub-accent bg-hub-surface/60 p-6 sm:p-8 space-y-3 shadow-xl lime-glow">
+          <p className="text-base sm:text-lg text-hub-fg font-medium leading-relaxed">
             "I'm interested in opportunities in computer vision, machine learning, and data science. Whether it's research, development, or production systems—I'm keen to explore projects involving real-world problem-solving."
           </p>
-          <p className="text-xs text-[#CCCCCC]">
+          <p className="text-xs text-hub-muted">
             Currently based in Kempton Park, South Africa. Open to remote, hybrid, and collaborative technical roles.
           </p>
         </div>
@@ -120,40 +120,40 @@ export default function Contact({ onNotify }: ContactProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Direct Channels & Credentials */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="rounded-2xl border-l-4 border-[#32FF00] border-t border-b border-r border-[#16213E] bg-[#16213E]/50 p-6 space-y-5 lime-border-hover">
-            <h2 className="font-display text-lg font-bold text-white">
+          <div className="rounded-2xl border-l-4 border-hub-accent border-t border-b border-r border-hub-line bg-hub-surface/50 p-6 space-y-5 lime-border-hover">
+            <h2 className="font-display text-lg font-bold text-hub-fg">
               Direct Contact Information
             </h2>
 
             <div className="space-y-4 text-xs">
               {/* Email */}
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-[#0F1419] border border-[#16213E]">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#32FF00]/10 text-[#32FF00]">
+              <div className="flex items-start gap-3 p-3 rounded-xl bg-hub-bg border border-hub-line">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-hub-accent/10 text-hub-accent">
                   <Mail className="h-4 w-4" />
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-[11px] font-semibold text-[#888888] uppercase tracking-wider">
+                  <span className="text-[11px] font-semibold text-hub-subtle uppercase tracking-wider">
                     Primary Email
                   </span>
                   <div>
                     <a
                       href="mailto:fbmfari@gmail.com"
-                      className="font-mono text-white hover:text-[#32FF00] transition-colors"
+                      className="font-mono text-hub-fg hover:text-hub-accent transition-colors"
                     >
                       fbmfari@gmail.com
                     </a>
                   </div>
-                  <div className="text-[11px] text-[#888888]">Direct response within 24 hours</div>
+                  <div className="text-[11px] text-hub-subtle">Direct response within 24 hours</div>
                 </div>
               </div>
 
               {/* LinkedIn */}
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-[#0F1419] border border-[#16213E]">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#32FF00]/10 text-[#32FF00]">
+              <div className="flex items-start gap-3 p-3 rounded-xl bg-hub-bg border border-hub-line">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-hub-accent/10 text-hub-accent">
                   <Linkedin className="h-4 w-4" />
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-[11px] font-semibold text-[#888888] uppercase tracking-wider">
+                  <span className="text-[11px] font-semibold text-hub-subtle uppercase tracking-wider">
                     Professional Network
                   </span>
                   <div>
@@ -161,22 +161,22 @@ export default function Contact({ onNotify }: ContactProps) {
                       href="https://linkedin.com/in/farai-musariri"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-white hover:text-[#32FF00] transition-colors"
+                      className="font-mono text-hub-fg hover:text-hub-accent transition-colors"
                     >
                       linkedin.com/in/farai-musariri
                     </a>
                   </div>
-                  <div className="text-[11px] text-[#888888]">Connect for academic & career updates</div>
+                  <div className="text-[11px] text-hub-subtle">Connect for academic & career updates</div>
                 </div>
               </div>
 
               {/* GitHub */}
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-[#0F1419] border border-[#16213E]">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#32FF00]/10 text-[#32FF00]">
+              <div className="flex items-start gap-3 p-3 rounded-xl bg-hub-bg border border-hub-line">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-hub-accent/10 text-hub-accent">
                   <Github className="h-4 w-4" />
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-[11px] font-semibold text-[#888888] uppercase tracking-wider">
+                  <span className="text-[11px] font-semibold text-hub-subtle uppercase tracking-wider">
                     Code & Repositories
                   </span>
                   <div>
@@ -184,39 +184,39 @@ export default function Contact({ onNotify }: ContactProps) {
                       href="https://github.com/mus-zw/Farai_Side_Project"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-white hover:text-[#32FF00] transition-colors"
+                      className="font-mono text-hub-fg hover:text-hub-accent transition-colors"
                     >
                       github.com/mus-zw/Farai_Side_Project
                     </a>
                   </div>
-                  <div className="text-[11px] text-[#888888]">Open-source prototypes and experiments</div>
+                  <div className="text-[11px] text-hub-subtle">Open-source prototypes and experiments</div>
                 </div>
               </div>
 
               {/* Location */}
-              <div className="flex items-start gap-3 p-3 rounded-xl bg-[#0F1419] border border-[#16213E]">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#32FF00]/10 text-[#32FF00]">
+              <div className="flex items-start gap-3 p-3 rounded-xl bg-hub-bg border border-hub-line">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-hub-accent/10 text-hub-accent">
                   <MapPin className="h-4 w-4" />
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-[11px] font-semibold text-[#888888] uppercase tracking-wider">
+                  <span className="text-[11px] font-semibold text-hub-subtle uppercase tracking-wider">
                     Location
                   </span>
-                  <div className="font-mono text-white">
+                  <div className="font-mono text-hub-fg">
                     Kempton Park, South Africa
                   </div>
-                  <div className="text-[11px] text-[#888888]">South Africa Standard Time (UTC+2)</div>
+                  <div className="text-[11px] text-hub-subtle">South Africa Standard Time (UTC+2)</div>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Quick Technical Scope Card */}
-          <div className="rounded-2xl border border-[#16213E] bg-[#16213E]/40 p-5 space-y-3 text-xs">
-            <span className="font-bold text-[#32FF00] uppercase tracking-wider text-[11px]">
+          <div className="rounded-2xl border border-hub-line bg-hub-surface/40 p-5 space-y-3 text-xs">
+            <span className="font-bold text-hub-accent uppercase tracking-wider text-[11px]">
               Areas of Discussion
             </span>
-            <ul className="text-[#CCCCCC] space-y-1.5 list-disc list-inside">
+            <ul className="text-hub-muted space-y-1.5 list-disc list-inside">
               <li>Computer vision model evaluation (YOLO, DETR, Mask R-CNN)</li>
               <li>Small-object localization in aerial drone surveys</li>
               <li>Domain adaptation across camera altitudes & natural habitats</li>
@@ -227,29 +227,29 @@ export default function Contact({ onNotify }: ContactProps) {
 
         {/* Right Column: Interactive Contact Form */}
         <div className="lg:col-span-7">
-          <div className="rounded-2xl border-l-4 border-t border-b border-r border-[#32FF00] bg-[#16213E]/50 p-6 sm:p-8 space-y-6 shadow-xl lime-glow">
+          <div className="rounded-2xl border-l-4 border-t border-b border-r border-hub-accent bg-hub-surface/50 p-6 sm:p-8 space-y-6 shadow-xl lime-glow">
             <div className="space-y-1">
-              <h2 className="font-display text-xl font-bold text-white">
+              <h2 className="font-display text-xl font-bold text-hub-fg">
                 Send a Message
               </h2>
-              <p className="text-xs text-[#CCCCCC]">
+              <p className="text-xs text-hub-muted">
                 Fill out the form below to initiate discussion regarding projects, hiring, or research questions.
               </p>
             </div>
 
             {isSuccess && (
-              <div className="rounded-xl border border-[#32FF00]/50 bg-[#32FF00]/10 p-4 text-xs text-white space-y-2 animate-in fade-in">
-                <div className="flex items-center gap-2 text-[#32FF00] font-bold">
+              <div className="rounded-xl border border-hub-accent/50 bg-hub-accent/10 p-4 text-xs text-hub-fg space-y-2 animate-in fade-in">
+                <div className="flex items-center gap-2 text-hub-accent font-bold">
                   <CheckCircle2 className="h-4 w-4" />
                   <span>Opening your email app</span>
                 </div>
-                <p className="text-[#CCCCCC]">
+                <p className="text-hub-muted">
                   Your message has been placed in a new email to {CONTACT_EMAIL}. Press send there to deliver it. If no email app opened, copy your message and email that address directly.
                 </p>
                 <button
                   type="button"
                   onClick={() => setIsSuccess(false)}
-                  className="mt-2 text-xs font-semibold text-[#32FF00] hover:underline"
+                  className="mt-2 text-xs font-semibold text-hub-accent hover:underline"
                 >
                   Dismiss
                 </button>
@@ -259,8 +259,8 @@ export default function Contact({ onNotify }: ContactProps) {
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
               {/* Name */}
               <div className="space-y-1.5">
-                <label htmlFor="contact-name" className="block text-xs font-semibold uppercase tracking-wider text-white">
-                  Full Name <span className="text-[#32FF00]">*</span>
+                <label htmlFor="contact-name" className="block text-xs font-semibold uppercase tracking-wider text-hub-fg">
+                  Full Name <span className="text-hub-accent">*</span>
                 </label>
                 <input
                   id="contact-name"
@@ -269,10 +269,10 @@ export default function Contact({ onNotify }: ContactProps) {
                   value={name}
                   onChange={handleNameChange}
                   placeholder="e.g. Dr. Jane Smith or Alex Miller"
-                  className={`w-full rounded-xl border bg-[#0F1419] px-4 py-3 text-sm text-white placeholder-[#666666] focus:outline-none transition-colors ${
+                  className={`w-full rounded-xl border bg-hub-bg px-4 py-3 text-sm text-hub-fg placeholder:text-hub-subtle focus:outline-none transition-colors ${
                     errors.name
                       ? 'border-rose-500 focus:border-rose-400'
-                      : 'border-[#16213E] focus:border-[#32FF00] focus:shadow-[0_0_10px_rgba(50,255,0,0.3)]'
+                      : 'border-hub-line focus:border-hub-accent focus:shadow-[0_0_10px_rgba(50,255,0,0.3)]'
                   }`}
                 />
                 {errors.name && (
@@ -285,8 +285,8 @@ export default function Contact({ onNotify }: ContactProps) {
 
               {/* Email */}
               <div className="space-y-1.5">
-                <label htmlFor="contact-email" className="block text-xs font-semibold uppercase tracking-wider text-white">
-                  Email Address <span className="text-[#32FF00]">*</span>
+                <label htmlFor="contact-email" className="block text-xs font-semibold uppercase tracking-wider text-hub-fg">
+                  Email Address <span className="text-hub-accent">*</span>
                 </label>
                 <input
                   id="contact-email"
@@ -295,10 +295,10 @@ export default function Contact({ onNotify }: ContactProps) {
                   value={email}
                   onChange={handleEmailChange}
                   placeholder="name@organization.com"
-                  className={`w-full rounded-xl border bg-[#0F1419] px-4 py-3 text-sm text-white placeholder-[#666666] focus:outline-none transition-colors ${
+                  className={`w-full rounded-xl border bg-hub-bg px-4 py-3 text-sm text-hub-fg placeholder:text-hub-subtle focus:outline-none transition-colors ${
                     errors.email
                       ? 'border-rose-500 focus:border-rose-400'
-                      : 'border-[#16213E] focus:border-[#32FF00] focus:shadow-[0_0_10px_rgba(50,255,0,0.3)]'
+                      : 'border-hub-line focus:border-hub-accent focus:shadow-[0_0_10px_rgba(50,255,0,0.3)]'
                   }`}
                 />
                 {errors.email && (
@@ -311,8 +311,8 @@ export default function Contact({ onNotify }: ContactProps) {
 
               {/* Message */}
               <div className="space-y-1.5">
-                <label htmlFor="contact-message" className="block text-xs font-semibold uppercase tracking-wider text-white">
-                  Message / Project Overview <span className="text-[#32FF00]">*</span>
+                <label htmlFor="contact-message" className="block text-xs font-semibold uppercase tracking-wider text-hub-fg">
+                  Message / Project Overview <span className="text-hub-accent">*</span>
                 </label>
                 <textarea
                   id="contact-message"
@@ -321,10 +321,10 @@ export default function Contact({ onNotify }: ContactProps) {
                   value={message}
                   onChange={handleMessageChange}
                   placeholder="Describe your project, research question, or role requirements..."
-                  className={`w-full rounded-xl border bg-[#0F1419] px-4 py-3 text-sm text-white placeholder-[#666666] focus:outline-none transition-colors resize-y ${
+                  className={`w-full rounded-xl border bg-hub-bg px-4 py-3 text-sm text-hub-fg placeholder:text-hub-subtle focus:outline-none transition-colors resize-y ${
                     errors.message
                       ? 'border-rose-500 focus:border-rose-400'
-                      : 'border-[#16213E] focus:border-[#32FF00] focus:shadow-[0_0_10px_rgba(50,255,0,0.3)]'
+                      : 'border-hub-line focus:border-hub-accent focus:shadow-[0_0_10px_rgba(50,255,0,0.3)]'
                   }`}
                 />
                 {errors.message && (

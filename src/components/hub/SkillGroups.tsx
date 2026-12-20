@@ -1,5 +1,6 @@
 import { Code2, Cpu, Database, Globe, Server, Wrench } from 'lucide-react';
 import SectionHeading from './SectionHeading';
+import { reveal } from '../../utils/motion';
 import { TECHNICAL_SKILL_CATEGORIES, type SkillCategory } from '../../utils/skillsData';
 
 const ICONS: Partial<Record<SkillCategory['iconName'], typeof Cpu>> = { ai: Cpu, code: Code2, web: Globe, database: Database, tools: Wrench, it: Server };
@@ -13,22 +14,22 @@ export default function SkillGroups() {
         What I use day to day, grouped by area. The full list with details is on the About page.
       </SectionHeading>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {groups.map((g) => {
+        {groups.map((g, i) => {
           const Icon = ICONS[g.iconName] ?? Code2;
           return (
-            <article key={g.id} className="flex flex-col rounded-2xl border border-[#16213E] bg-[#16213E]/30 p-5 transition-colors hover:border-[#32FF00]/40">
+            <article key={g.id} {...reveal(i % 3)} className="spotlight group flex flex-col rounded-2xl border border-hub-line bg-hub-surface/30 p-5 hover:border-hub-accent/40">
               <div className="flex items-start justify-between gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#32FF00]/30 bg-[#32FF00]/10">
-                  <Icon className="h-5 w-5 text-[#32FF00]" aria-hidden="true" />
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-hub-accent/30 bg-hub-accent/10 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+                  <Icon className="h-5 w-5 text-hub-accent" aria-hidden="true" />
                 </span>
-                <span className="rounded-full border border-[#16213E] bg-[#0F1419] px-2.5 py-1 font-mono text-[11px] text-[#CCCCCC]">
+                <span className="rounded-full border border-hub-line bg-hub-bg px-2.5 py-1 font-mono text-[11px] text-hub-muted">
                   {g.skills.length} {g.skills.length === 1 ? 'tool' : 'tools'}
                 </span>
               </div>
-              <h3 className="mt-4 font-display text-base font-bold text-white">{g.title}</h3>
+              <h3 className="mt-4 font-display text-base font-bold text-hub-fg">{g.title}</h3>
               <ul className="mt-3 flex flex-wrap gap-1.5">
                 {g.skills.map((s) => (
-                  <li key={s} className="rounded-md border border-[#16213E] bg-[#0F1419] px-2 py-1 text-xs text-[#CCCCCC]">
+                  <li key={s} className="rounded-md border border-hub-line bg-hub-bg px-2 py-1 text-xs text-hub-muted transition-colors hover:border-hub-accent/60 hover:text-hub-fg">
                     {s}
                   </li>
                 ))}

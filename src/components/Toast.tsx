@@ -34,11 +34,11 @@ export default function Toast({ toasts, onDismiss }: ToastProps) {
       {toasts.map((toast) => {
         let icon = <Info className="h-4 w-4 text-cyan-400 shrink-0" />;
         let borderClass = 'border-cyan-500/30';
-        let bgClass = 'bg-neutral-900/95';
+        let bgClass = 'bg-hub-bg/95';
 
         if (toast.type === 'success') {
-          icon = <CheckCircle2 className="h-4 w-4 text-[#32FF00] shrink-0" />;
-          borderClass = 'border-[#32FF00]/40';
+          icon = <CheckCircle2 className="h-4 w-4 text-hub-accent shrink-0" />;
+          borderClass = 'border-hub-accent/40';
         } else if (toast.type === 'error') {
           icon = <AlertCircle className="h-4 w-4 text-rose-400 shrink-0" />;
           borderClass = 'border-rose-500/40';
@@ -52,14 +52,14 @@ export default function Toast({ toasts, onDismiss }: ToastProps) {
           >
             <div className="flex items-start gap-2.5">
               <span className="mt-0.5">{icon}</span>
-              <p className="text-xs text-neutral-200 leading-relaxed font-medium">
+              <p className="text-xs text-hub-muted leading-relaxed font-medium">
                 {toast.message}
               </p>
             </div>
             <button
               type="button"
               onClick={() => onDismiss(toast.id)}
-              className="text-neutral-500 hover:text-neutral-300 p-0.5 transition-colors"
+              className="text-hub-subtle hover:text-hub-muted p-0.5 transition-colors"
               aria-label="Dismiss notification"
             >
               <X className="h-3.5 w-3.5" />

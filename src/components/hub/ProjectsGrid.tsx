@@ -5,6 +5,7 @@ import SiteLink from '../SiteLink';
 import LaunchBadge from '../LaunchBadge';
 import SectionHeading from './SectionHeading';
 import { linkTo } from '../../utils/site';
+import { reveal } from '../../utils/motion';
 import { useFitnessGate } from '../../utils/fitnessGate';
 import { useDemoGate } from '../../utils/demoGate';
 
@@ -92,7 +93,7 @@ export default function ProjectsGrid() {
               aria-pressed={filter === f.id}
               onClick={() => setFilter(f.id)}
               className={`min-h-[40px] rounded-xl border px-3.5 text-xs font-semibold transition-colors ${
-                filter === f.id ? 'border-[#32FF00] bg-[#32FF00] text-[#0F1419]' : 'border-[#16213E] bg-[#16213E]/40 text-[#CCCCCC] hover:border-slate-500 hover:text-white'
+                filter === f.id ? 'border-hub-accent bg-[#32FF00] text-[#0F1419]' : 'border-hub-line bg-hub-surface/40 text-hub-muted hover:border-hub-line-strong hover:text-hub-fg'
               }`}
               data-testid={`project-filter-${f.id}`}
             >
@@ -109,32 +110,33 @@ export default function ProjectsGrid() {
           const body = (
             <>
               <div className="flex items-start justify-between gap-3">
-                <span className="font-mono text-3xl font-bold text-[#32FF00]/30 transition-colors group-hover:text-[#32FF00]/70">{n}</span>
-                <ArrowUpRight className="h-5 w-5 text-slate-500 transition-colors group-hover:text-[#32FF00]" aria-hidden="true" />
+                <span className="font-mono text-3xl font-bold text-hub-accent/30 transition-colors group-hover:text-hub-accent/70">{n}</span>
+                <ArrowUpRight className="h-5 w-5 text-hub-subtle transition-colors group-hover:text-hub-accent" aria-hidden="true" />
               </div>
-              <div className="mt-3 text-[11px] font-semibold uppercase tracking-wider text-[#CCCCCC]">{p.kind}</div>
-              <h3 className="mt-1 flex flex-wrap items-center gap-2 font-display text-lg font-bold text-white">
+              <div className="mt-3 text-[11px] font-semibold uppercase tracking-wider text-hub-muted">{p.kind}</div>
+              <h3 className="mt-1 flex flex-wrap items-center gap-2 font-display text-lg font-bold text-hub-fg">
                 {p.title}
                 {'tool' in p.link && <LaunchBadge product={p.link.tool === 'lab' ? 'demo' : 'fitness'} />}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#CCCCCC]">{p.body}</p>
+              <p className="mt-2 text-sm leading-relaxed text-hub-muted">{p.body}</p>
               <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Built with">
                 {p.stack.map((s) => (
-                  <li key={s} className="rounded-md border border-[#16213E] bg-[#0F1419] px-2 py-0.5 font-mono text-[11px] text-[#CCCCCC]">
+                  <li key={s} className="rounded-md border border-hub-line bg-hub-bg px-2 py-0.5 font-mono text-[11px] text-hub-muted transition-colors group-hover:border-hub-accent/40">
                     {s}
                   </li>
                 ))}
               </ul>
-              <span className="mt-5 inline-block text-sm font-semibold text-white underline underline-offset-4 group-hover:text-[#32FF00]">{locked ? "See what's coming" : p.cta} →</span>
+              <span className="mt-5 inline-block text-sm font-semibold text-hub-fg underline underline-offset-4 group-hover:text-hub-accent">{locked ? "See what's coming" : p.cta} →</span>
             </>
           );
-          const card = 'group flex h-full flex-col rounded-2xl border border-[#16213E] bg-[#16213E]/30 p-6 transition-colors hover:border-[#32FF00]/50';
+          const card = 'spotlight group flex h-full flex-col rounded-2xl border border-hub-line bg-hub-surface/30 p-6 hover:border-hub-accent/50';
+          const motion = reveal(shown.indexOf(p) % 2);
           return 'route' in p.link ? (
-            <Link key={p.id} to={p.link.route} className={card} data-testid={`case-${p.id}`}>
+            <Link key={p.id} to={p.link.route} {...motion} className={card} data-testid={`case-${p.id}`}>
               {body}
             </Link>
           ) : (
-            <SiteLink key={p.id} to={linkTo(p.link.tool)} className={card} data-testid={`case-${p.id}`}>
+            <SiteLink key={p.id} to={linkTo(p.link.tool)} {...motion} className={card} data-testid={`case-${p.id}`}>
               {body}
             </SiteLink>
           );

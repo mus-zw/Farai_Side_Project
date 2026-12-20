@@ -4,6 +4,8 @@ import { Menu, X, Sparkles, Terminal, Mail } from 'lucide-react';
 import { useDemoGate } from '../utils/demoGate';
 import { useFitnessGate } from '../utils/fitnessGate';
 import CommandPalette from './CommandPalette';
+import ThemeToggle from './ThemeToggle';
+import ScrollProgress from './ScrollProgress';
 
 interface NavItem {
   name: string;
@@ -63,18 +65,19 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full border-b border-[#16213E] bg-[#0F1419]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-50 w-full border-b border-hub-line bg-hub-bg/95 backdrop-blur-md">
+        <ScrollProgress />
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Brand */}
           <Link
             to="/home"
             onClick={() => onHome && window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="group flex shrink-0 items-center gap-2.5 py-2 font-display text-lg font-bold tracking-tight text-white"
+            className="group flex shrink-0 items-center gap-2.5 py-2 font-display text-lg font-bold tracking-tight text-hub-fg"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#32FF00]/40 bg-[#32FF00]/10 text-[#32FF00] transition-all group-hover:bg-[#32FF00] group-hover:text-[#0F1419]">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-hub-accent/40 bg-hub-accent/10 text-hub-accent transition-all group-hover:bg-[#32FF00] group-hover:text-[#0F1419]">
               <Terminal className="h-4 w-4" />
             </span>
-            <span className="whitespace-nowrap text-base transition-colors group-hover:text-[#32FF00] sm:text-lg">Farai B Musariri</span>
+            <span className="whitespace-nowrap text-base transition-colors group-hover:text-hub-accent sm:text-lg">Farai B Musariri</span>
           </Link>
 
           {/* Desktop navigation */}
@@ -87,7 +90,7 @@ export default function Navbar() {
                   to={item.to}
                   onClick={() => scrollTopIfHere(item)}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative whitespace-nowrap py-2 transition-colors duration-200 ${active ? 'font-semibold text-white' : 'text-[#CCCCCC] hover:text-white'}`}
+                  className={`relative whitespace-nowrap py-2 transition-colors duration-200 ${active ? 'font-semibold text-hub-fg' : 'text-hub-muted hover:text-hub-fg'}`}
                 >
                   {item.name}
                   {active && <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-full bg-[#32FF00]" />}
@@ -98,6 +101,7 @@ export default function Navbar() {
 
           <div className="flex items-center gap-3">
             <CommandPalette className="hidden md:inline-flex" />
+            <ThemeToggle />
             <Link
               to={cta.to}
               data-testid="nav-cta"
@@ -113,7 +117,7 @@ export default function Navbar() {
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-lg border border-[#16213E] bg-[#16213E]/50 text-[#CCCCCC] hover:border-[#32FF00]/40 hover:text-white md:hidden"
+              className="flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-lg border border-hub-line bg-hub-surface/50 text-hub-muted hover:border-hub-accent/40 hover:text-hub-fg md:hidden"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -122,7 +126,7 @@ export default function Navbar() {
 
         {/* Mobile drawer */}
         {mobileMenuOpen && (
-          <div className="relative z-50 border-b border-[#16213E] bg-[#0F1419] px-4 pb-6 pt-3 md:hidden">
+          <div className="relative z-50 border-b border-hub-line bg-hub-bg px-4 pb-6 pt-3 md:hidden">
             <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
               {navLinks.map((item) => {
                 const active = isActive(item);
@@ -133,7 +137,7 @@ export default function Navbar() {
                     onClick={() => setMobileMenuOpen(false)}
                     aria-current={active ? 'page' : undefined}
                     className={`flex min-h-[44px] w-full items-center rounded-lg px-3 py-2 text-base font-medium transition-colors ${
-                      active ? 'border-l-2 border-[#32FF00] bg-[#16213E] font-semibold text-white' : 'text-[#CCCCCC] hover:bg-[#16213E]/60 hover:text-white'
+                      active ? 'border-l-2 border-hub-accent bg-hub-surface font-semibold text-hub-fg' : 'text-hub-muted hover:bg-hub-surface/60 hover:text-hub-fg'
                     }`}
                   >
                     {item.name}

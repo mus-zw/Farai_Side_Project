@@ -45,10 +45,10 @@ export default function DemoLaunchingSoon() {
     <div className="mx-auto max-w-5xl space-y-12 px-4 py-12 sm:px-6 lg:px-8" data-testid="demo-launching-soon">
       <header className="space-y-4">
         <span className="inline-flex items-center rounded-full border border-amber-400/50 bg-amber-400/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-amber-300">Launching Soon</span>
-        <h1 className="font-display text-4xl font-extrabold leading-tight text-white sm:text-5xl">
-          The CV Auto-Labeler is <span className="text-[#32FF00]">launching soon</span>
+        <h1 className="font-display text-4xl font-extrabold leading-tight text-hub-fg sm:text-5xl">
+          The CV Auto-Labeler is <span className="text-hub-accent">launching soon</span>
         </h1>
-        <p className="max-w-2xl text-base text-neutral-400" data-testid="demo-soon-pitch">
+        <p className="max-w-2xl text-base text-hub-subtle" data-testid="demo-soon-pitch">
           Label images and video with an object detector that runs on your own device, then export training data. The public version is not open yet; here is what it can already do.
         </p>
         <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -59,22 +59,22 @@ export default function DemoLaunchingSoon() {
           >
             <Mail className="h-4 w-4" /> Get launch updates
           </a>
-          <span className="text-xs text-neutral-400">Opens a pre-filled email in your mail app; nothing is sent from this page.</span>
+          <span className="text-xs text-hub-subtle">Opens a pre-filled email in your mail app; nothing is sent from this page.</span>
         </div>
       </header>
 
       <section className="space-y-6" aria-labelledby="sofar">
-        <h2 id="sofar" className="font-display text-xl font-bold text-white">
+        <h2 id="sofar" className="font-display text-xl font-bold text-hub-fg">
           What it can do so far
         </h2>
         <PreviewSlider />
         <div className="grid gap-4 sm:grid-cols-2" data-testid="demo-capabilities">
           {CAPABILITIES.map((c) => (
-            <div key={c.title} className="rounded-2xl border border-[#16213E] bg-[#16213E]/30 p-5">
-              <div className="flex items-center gap-2 text-sm font-bold text-white">
-                <Check className="h-4 w-4 text-[#32FF00]" /> {c.title}
+            <div key={c.title} className="rounded-2xl border border-hub-line bg-hub-surface/30 p-5">
+              <div className="flex items-center gap-2 text-sm font-bold text-hub-fg">
+                <Check className="h-4 w-4 text-hub-accent" /> {c.title}
               </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-neutral-400">{c.body}</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-hub-subtle">{c.body}</p>
             </div>
           ))}
         </div>
@@ -83,13 +83,13 @@ export default function DemoLaunchingSoon() {
       {DEMO_PREVIEW_CONFIGURED && (
         <div className="text-center">
           {!ownerOpen ? (
-            <button type="button" className="inline-flex items-center gap-1 text-xs text-neutral-400 hover:text-white" onClick={() => setOwnerOpen(true)} data-testid="demo-owner-toggle">
+            <button type="button" className="inline-flex items-center gap-1 text-xs text-hub-subtle hover:text-hub-fg" onClick={() => setOwnerOpen(true)} data-testid="demo-owner-toggle">
               <Lock className="h-3 w-3" /> Owner access
             </button>
           ) : (
             <form onSubmit={unlock} className="mx-auto flex max-w-xs gap-2" data-testid="demo-owner-form">
               <input
-                className="min-h-[40px] w-full min-w-0 rounded-lg border border-neutral-700 bg-neutral-900 px-3 text-sm text-white placeholder:text-neutral-600 focus:border-[#32FF00] focus:outline-none"
+                className="min-h-[40px] w-full min-w-0 rounded-lg border border-hub-line-strong bg-hub-bg px-3 text-sm text-hub-fg placeholder:text-hub-subtle focus:border-hub-accent focus:outline-none"
                 type="password"
                 autoComplete="off"
                 autoFocus
@@ -102,7 +102,7 @@ export default function DemoLaunchingSoon() {
                 }}
                 data-testid="demo-owner-input"
               />
-              <button type="submit" className="min-h-[40px] rounded-lg border border-neutral-700 px-4 text-sm font-semibold text-neutral-200 hover:border-neutral-500 disabled:opacity-40" disabled={!phrase.trim() || busy} data-testid="demo-owner-submit">
+              <button type="submit" className="min-h-[40px] rounded-lg border border-hub-line-strong px-4 text-sm font-semibold text-hub-muted hover:border-hub-line-strong disabled:opacity-40" disabled={!phrase.trim() || busy} data-testid="demo-owner-submit">
                 Unlock
               </button>
             </form>

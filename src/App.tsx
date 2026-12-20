@@ -27,6 +27,7 @@ import ProfileModal from './components/ProfileModal';
 import SpokeLayout from './components/SpokeLayout';
 import Privacy from './pages/Privacy';
 import { APP_MODE } from './utils/site';
+import { ThemeSync } from './utils/theme';
 
 /**
  * Handles smooth scrolling on navigation:
@@ -72,7 +73,8 @@ export default function App() {
     <ConsentProvider>
     <EntitlementProvider>
       <ScrollHandler />
-      <div className="flex min-h-screen flex-col bg-[#0F1419] text-[#CCCCCC] font-sans selection:bg-[#32FF00] selection:text-[#0F1419]">
+      <ThemeSync />
+      <div className="flex min-h-screen flex-col bg-hub-bg text-hub-muted font-sans selection:bg-[#32FF00] selection:text-[#0F1419]">
         <Routes>
           {/* The fitness area is its own app: no portfolio navbar or footer. */}
           {APP_MODE !== 'lab' && (

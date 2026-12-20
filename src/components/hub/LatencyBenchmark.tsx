@@ -60,16 +60,16 @@ export default function LatencyBenchmark() {
   };
 
   return (
-    <div className="rounded-2xl border border-[#16213E] bg-[#16213E]/40 p-5" data-testid="latency-benchmark">
+    <div className="rounded-2xl border border-hub-line bg-hub-surface/40 p-5" data-testid="latency-benchmark">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-sm font-bold text-white">
-          <Gauge className="h-4 w-4 text-[#32FF00]" /> Measure it on your device
+        <div className="flex items-center gap-2 text-sm font-bold text-hub-fg">
+          <Gauge className="h-4 w-4 text-hub-accent" /> Measure it on your device
         </div>
         <button type="button" onClick={() => void run()} disabled={state === 'working'} className="min-h-[40px] rounded-xl bg-[#32FF00] px-4 text-xs font-bold text-[#0F1419] disabled:opacity-60" data-testid="run-benchmark">
           {state === 'working' ? 'Running…' : state === 'done' ? 'Run again' : 'Run benchmark'}
         </button>
       </div>
-      <p className="mt-2 text-xs text-neutral-400">
+      <p className="mt-2 text-xs text-hub-subtle">
         Runs the same YOLO11n pipeline the demo uses ({WARMUP} warm-up passes, then {RUNS} timed). Real timings from your hardware; nothing is uploaded. The first run downloads the model and runtime (about 40 MB).
       </p>
       {state === 'working' && <p className="mt-3 text-xs text-amber-300" data-testid="benchmark-phase">{phase || 'Starting…'}</p>}
@@ -85,13 +85,13 @@ export default function LatencyBenchmark() {
                 ['≈ FPS', `${result.stats.fps}`],
               ] as const
             ).map(([label, value]) => (
-              <div key={label} className="rounded-xl border border-neutral-800 bg-neutral-900/60 p-3 text-center">
-                <div className="text-[11px] uppercase tracking-wide text-neutral-400">{label}</div>
-                <div className="mt-0.5 text-lg font-bold text-white" data-testid={`bench-${label === '≈ FPS' ? 'fps' : label.toLowerCase()}`}>{value}</div>
+              <div key={label} className="rounded-xl border border-hub-line-strong bg-hub-bg/60 p-3 text-center">
+                <div className="text-[11px] uppercase tracking-wide text-hub-subtle">{label}</div>
+                <div className="mt-0.5 text-lg font-bold text-hub-fg" data-testid={`bench-${label === '≈ FPS' ? 'fps' : label.toLowerCase()}`}>{value}</div>
               </div>
             ))}
           </div>
-          <p className="mt-2 text-xs text-neutral-400" data-testid="benchmark-meta">
+          <p className="mt-2 text-xs text-hub-subtle" data-testid="benchmark-meta">
             {result.model} at {result.size}×{result.size} on {result.backend === 'webgpu' ? 'WebGPU' : 'WASM (CPU)'} · {result.stats.runs} runs · {result.image} · each run includes preprocessing, inference and decode.
           </p>
         </div>

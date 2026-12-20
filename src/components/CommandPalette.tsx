@@ -101,53 +101,53 @@ export default function CommandPalette({ className = '' }: { className?: string 
         ref={trigger}
         type="button"
         onClick={() => setOpen(true)}
-        className={`min-h-[40px] items-center gap-2 rounded-xl border border-[#16213E] bg-[#16213E]/50 px-3 text-sm text-[#CCCCCC] transition-colors hover:border-[#32FF00]/40 hover:text-white ${className}`}
+        className={`min-h-[40px] items-center gap-2 rounded-xl border border-hub-line bg-hub-surface/50 px-3 text-sm text-hub-muted transition-colors hover:border-hub-accent/40 hover:text-hub-fg ${className}`}
         aria-label="Search the site"
         aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}
         data-testid="palette-trigger"
       >
         <Search className="h-4 w-4" aria-hidden="true" />
         <span>Search</span>
-        <kbd className="rounded border border-slate-600 bg-[#0F1419] px-1.5 font-mono text-[10px] text-[#CCCCCC]">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
+        <kbd className="rounded border border-hub-line-strong bg-hub-bg px-1.5 font-mono text-[10px] text-hub-muted">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
       </button>
 
       {open && (
         <div className="fixed inset-0 z-[60] flex items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-sm" onMouseDown={(e) => e.target === e.currentTarget && close()}>
-          <div role="dialog" aria-modal="true" aria-label="Search the site" className="w-full max-w-lg overflow-hidden rounded-2xl border border-[#32FF00]/30 bg-[#0F1419] shadow-2xl" data-testid="palette">
-            <div className="flex items-center gap-3 border-b border-[#16213E] px-4">
-              <Search className="h-4 w-4 shrink-0 text-[#32FF00]" aria-hidden="true" />
+          <div role="dialog" aria-modal="true" aria-label="Search the site" className="w-full max-w-lg overflow-hidden rounded-2xl border border-hub-accent/30 bg-hub-bg shadow-2xl" data-testid="palette">
+            <div className="flex items-center gap-3 border-b border-hub-line px-4">
+              <Search className="h-4 w-4 shrink-0 text-hub-accent" aria-hidden="true" />
               <input
                 ref={input}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={onInputKey}
                 placeholder="Jump to a section or link…"
-                className="h-14 w-full bg-transparent text-sm text-white placeholder:text-slate-500 focus:outline-none"
+                className="h-14 w-full bg-transparent text-sm text-hub-fg placeholder:text-hub-subtle focus:outline-none"
                 role="combobox"
                 aria-expanded="true"
                 aria-controls="palette-list"
                 aria-activedescendant={results[active] ? `palette-${results[active].id}` : undefined}
                 aria-autocomplete="list"
               />
-              <kbd className="rounded border border-slate-600 px-1.5 font-mono text-[10px] text-[#CCCCCC]">Esc</kbd>
+              <kbd className="rounded border border-hub-line-strong px-1.5 font-mono text-[10px] text-hub-muted">Esc</kbd>
             </div>
             <ul id="palette-list" role="listbox" className="max-h-[50vh] overflow-y-auto p-2">
-              {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-[#CCCCCC]">No matches.</li>}
+              {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-hub-muted">No matches.</li>}
               {results.map((c, i) => {
                 const firstOfGroup = i === 0 || results[i - 1].group !== c.group;
                 return (
                   <li key={c.id} role="presentation">
-                    {firstOfGroup && <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">{c.group}</div>}
+                    {firstOfGroup && <div className="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wider text-hub-subtle">{c.group}</div>}
                     <div
                       id={`palette-${c.id}`}
                       role="option"
                       aria-selected={i === active}
                       onMouseEnter={() => setActive(i)}
                       onClick={() => run(c)}
-                      className={`flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm ${i === active ? 'bg-[#32FF00]/10 text-white' : 'text-[#CCCCCC]'}`}
+                      className={`flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm ${i === active ? 'bg-hub-accent/10 text-hub-fg' : 'text-hub-muted'}`}
                     >
                       <span className="truncate">{c.label}</span>
-                      {c.href ? <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#32FF00]" aria-hidden="true" /> : <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#32FF00]" aria-hidden="true" />}
+                      {c.href ? <ExternalLink className="h-3.5 w-3.5 shrink-0 text-hub-accent" aria-hidden="true" /> : <ArrowRight className="h-3.5 w-3.5 shrink-0 text-hub-accent" aria-hidden="true" />}
                     </div>
                   </li>
                 );

@@ -58,7 +58,7 @@ export default function PreviewSlider() {
             onClick={() => setActiveId(it.id)}
             data-testid={`preview-tab-${it.id}`}
             className={`min-h-[40px] rounded-full border px-4 text-xs font-semibold transition-colors ${
-              it.id === active.id ? 'border-[#32FF00] bg-[#32FF00]/15 text-[#32FF00]' : 'border-neutral-700 text-neutral-300 hover:border-neutral-500'
+              it.id === active.id ? 'border-hub-accent bg-hub-accent/15 text-hub-accent' : 'border-hub-line-strong text-hub-muted hover:border-hub-line-strong'
             }`}
           >
             {it.label}
@@ -67,21 +67,21 @@ export default function PreviewSlider() {
       </div>
 
       {ready ? (
-        <div className="overflow-hidden rounded-2xl border border-[#16213E]" data-testid="preview-active" data-id={active.id}>
+        <div className="overflow-hidden rounded-2xl border border-hub-line" data-testid="preview-active" data-id={active.id}>
           <BeforeAfterSlider originalImage={active.before} annotatedImage={active.after} altTitle={active.label} />
         </div>
       ) : (
-        <div className="flex aspect-[16/10] flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-neutral-700 bg-neutral-900/50 p-6 text-center" data-testid="preview-placeholder">
-          <ImageOff className="h-6 w-6 text-neutral-400" />
-          <p className="text-sm font-semibold text-neutral-300">{status ? 'Preview image coming soon' : 'Loading preview…'}</p>
-          {status && <p className="max-w-sm text-xs text-neutral-400">{active.headline}</p>}
+        <div className="flex aspect-[16/10] flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-hub-line-strong bg-hub-bg/50 p-6 text-center" data-testid="preview-placeholder">
+          <ImageOff className="h-6 w-6 text-hub-subtle" />
+          <p className="text-sm font-semibold text-hub-muted">{status ? 'Preview image coming soon' : 'Loading preview…'}</p>
+          {status && <p className="max-w-sm text-xs text-hub-subtle">{active.headline}</p>}
         </div>
       )}
 
       <div data-testid="preview-caption">
-        <p className="text-sm font-bold text-white">{active.headline}</p>
-        <p className="mt-0.5 text-xs text-neutral-400">{active.detail}</p>
-        <p className="mt-2 text-xs text-neutral-400">Drag the handle to compare. Real output from the in-browser detector, not a mock-up.</p>
+        <p className="text-sm font-bold text-hub-fg">{active.headline}</p>
+        <p className="mt-0.5 text-xs text-hub-subtle">{active.detail}</p>
+        <p className="mt-2 text-xs text-hub-subtle">Drag the handle to compare. Real output from the in-browser detector, not a mock-up.</p>
       </div>
     </div>
   );

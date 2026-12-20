@@ -12,12 +12,20 @@
     <meta property="og:image" content="https://farai-side-project.vercel.app/demo-preview/urban_traffic_detected.jpg" />
     <meta property="og:image:alt" content="Output of Farai B Musariri's in-browser object detector on a street scene" />
     <meta name="twitter:image" content="https://farai-side-project.vercel.app/demo-preview/urban_traffic_detected.jpg" />
+    <script>
+      // Keep in step with src/utils/theme.ts (same key, same unthemed routes).
+      try {
+        if (localStorage.getItem('hub-theme') === 'light' && !/^\/(demo|fitness)(\/|$)/.test(location.pathname)) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    </script>
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   </head>
-  <body class="bg-[#0F1419] text-[#CCCCCC] font-sans antialiased selection:bg-[#32FF00] selection:text-[#0F1419]">
+  <body class="font-sans antialiased selection:bg-[#32FF00] selection:text-[#0F1419]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
