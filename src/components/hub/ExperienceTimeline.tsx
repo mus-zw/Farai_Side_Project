@@ -4,15 +4,20 @@ import SectionHeading from './SectionHeading';
 import { EDUCATION, EXPERIENCE } from '../../data/cv';
 import { reveal } from '../../utils/motion';
 
-/** Experience as a vertical timeline (dates left, role right), with education as compact cards beneath. */
-export default function ExperienceTimeline() {
+/**
+ * Experience as a vertical timeline (dates left, role right), with education as cards beneath.
+ * The home page shows a short version that links to the About page; About shows education in full.
+ */
+export default function ExperienceTimeline({ id = 'cv', title = 'My journey so far', detailed = false }: { id?: string; title?: string; detailed?: boolean }) {
   return (
-    <section id="cv" className="mx-auto max-w-7xl scroll-mt-24 space-y-10 px-4 sm:px-6 lg:px-8" data-testid="cv-section">
+    <section id={id} className="mx-auto max-w-7xl scroll-mt-24 space-y-10 px-4 sm:px-6 lg:px-8" data-testid="cv-section">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <SectionHeading eyebrow="Experience" title="My journey so far" />
+        <SectionHeading eyebrow="Experience" title={title} />
+        {!detailed && (
         <Link to="/about#experience" className="inline-flex items-center gap-1.5 text-sm font-semibold text-hub-fg underline-offset-4 hover:text-hub-accent hover:underline">
           Full CV &amp; research <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
+        )}
       </div>
 
       <ol className="relative space-y-8 pl-6 sm:ml-40 sm:pl-8">
@@ -48,6 +53,12 @@ export default function ExperienceTimeline() {
               <p className="font-mono text-xs text-hub-accent">{e.period}</p>
               <h4 className="mt-1 font-display text-base font-bold text-hub-fg">{e.degree}</h4>
               <p className="mt-0.5 text-xs text-hub-muted">{e.institution}</p>
+              {detailed && (
+                <>
+                  <p className="mt-3 font-mono text-xs text-hub-accent">{e.focus}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-hub-muted">{e.details}</p>
+                </>
+              )}
             </article>
           ))}
         </div>
