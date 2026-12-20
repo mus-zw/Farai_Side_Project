@@ -36,16 +36,7 @@ export default function WorkWithMe() {
     <section id="work-with-me" className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8" data-testid="work-with-me">
       <div className="rounded-2xl border border-[#32FF00]/30 bg-[#16213E]/40 p-6 sm:p-8">
         <h2 className="font-display text-2xl font-bold text-white">Work with me</h2>
-        <div className="mt-3 max-w-2xl rounded-xl border border-[#32FF00]/40 bg-[#32FF00]/10 p-4 text-sm text-white" data-testid="open-to-roles">
-          <p className="font-bold">Open to graduate and junior roles</p>
-          <p className="mt-1 text-neutral-300">
-            Software engineering, data analysis and ML/computer vision, in South Africa or remote. Email{' '}
-            <a className="font-semibold text-[#32FF00] underline-offset-2 hover:underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{' '}
-            or{' '}
-            <a className="font-semibold text-[#32FF00] underline-offset-2 hover:underline" href="https://linkedin.com/in/farai-musariri" target="_blank" rel="noopener noreferrer">connect on LinkedIn</a>.
-          </p>
-        </div>
-        <p className="mt-5 max-w-2xl text-sm text-neutral-400">I also take on small computer vision projects. Start with a short call, or go straight to a two-week proof of concept.</p>
+        <p className="mt-1 max-w-2xl text-sm text-neutral-400">Hiring? See the contact details above. I also take on small computer vision projects: start with a short call, or go straight to a two-week proof of concept.</p>
 
         <div className="mt-5 grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="What would you like?">
           {(['call', 'poc'] as const).map((k) => {

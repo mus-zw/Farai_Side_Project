@@ -1,0 +1,145 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
+import SiteLink from '../SiteLink';
+import LaunchBadge from '../LaunchBadge';
+import SectionHeading from './SectionHeading';
+import { linkTo } from '../../utils/site';
+import { useFitnessGate } from '../../utils/fitnessGate';
+import { useDemoGate } from '../../utils/demoGate';
+
+type Filter = 'all' | 'cv' | 'web' | 'research';
+const FILTERS: { id: Filter; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'cv', label: 'Computer vision' },
+  { id: 'web', label: 'Full-stack' },
+  { id: 'research', label: 'Research' },
+];
+
+interface Project {
+  id: string;
+  kind: string;
+  title: string;
+  body: string;
+  stack: string[];
+  tags: Filter[];
+  /** Internal route, or a product that may live on its own domain. */
+  link: { route: string } | { tool: 'lab' | 'fitness' };
+  cta: string;
+}
+
+const PROJECTS: Project[] = [
+  {
+    id: 'thesis',
+    kind: 'MSc thesis · in progress',
+    title: 'Penguin counting at unseen camera sites',
+    body: 'Training a penguin detector on some Antarctic Penguin Watch cameras and measuring how well it counts at cameras it has never seen, then testing what closes the gap.',
+    stack: ['PyTorch', 'YOLO11-seg', 'FiftyOne', 'W&B'],
+    tags: ['cv', 'research'],
+    link: { route: '/about#project' },
+    cta: 'Read about the thesis',
+  },
+  {
+    id: 'papers',
+    kind: 'Papers · SATNAC & SACAIR 2026',
+    title: 'NMS vs end-to-end decoding for small objects',
+    body: 'Two accepted conference papers comparing NMS-based detectors with end-to-end decoding (RF-DETR) on dense, small targets around 20 pixels across.',
+    stack: ['YOLOv8', 'RF-DETR', 'PyTorch'],
+    tags: ['cv', 'research'],
+    link: { route: '/about#research' },
+    cta: 'Read about the papers',
+  },
+  {
+    id: 'lab',
+    kind: 'Product · CV tool',
+    title: 'CV Auto-Labeler',
+    body: 'Browser-native YOLO11 detection with batch folders, video-frame extraction and YOLO / COCO dataset export. Runs on the visitor’s device, so there is no server cost per user.',
+    stack: ['TypeScript', 'React', 'ONNX Runtime Web', 'WebGPU'],
+    tags: ['cv', 'web'],
+    link: { tool: 'lab' },
+    cta: 'Open the Auto-Labeler',
+  },
+  {
+    id: 'fitness',
+    kind: 'Product · standalone app',
+    title: 'Fitness Hub',
+    body: 'A Push/Pull/Legs logger with nutrition and trend tracking and an on-device Form Coach. Local-first with optional cloud sync, and no video ever leaves the device.',
+    stack: ['React', 'Dexie', 'Firebase', 'MediaPipe'],
+    tags: ['web', 'cv'],
+    link: { tool: 'fitness' },
+    cta: 'Open the Fitness app',
+  },
+];
+
+/** "Featured work": research and products in one grid, with filter tabs. Replaces the old two-card list. */
+export default function ProjectsGrid() {
+  const [filter, setFilter] = useState<Filter>('all');
+  const fitnessLocked = Boolean(useFitnessGate().badge);
+  const demoLocked = Boolean(useDemoGate().badge);
+  const shown = PROJECTS.filter((p) => filter === 'all' || p.tags.includes(filter));
+
+  return (
+    <section id="projects" className="mx-auto max-w-7xl scroll-mt-24 space-y-8 px-4 sm:px-6 lg:px-8" data-testid="case-studies">
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <SectionHeading eyebrow="Projects" title="Featured work">
+          Research and the products I've built from it. The two apps are finished and tested, and launching soon.
+        </SectionHeading>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+          {FILTERS.map((f) => (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={filter === f.id}
+              onClick={() => setFilter(f.id)}
+              className={`min-h-[40px] rounded-xl border px-3.5 text-xs font-semibold transition-colors ${
+                filter === f.id ? 'border-[#32FF00] bg-[#32FF00] text-[#0F1419]' : 'border-[#16213E] bg-[#16213E]/40 text-[#CCCCCC] hover:border-slate-500 hover:text-white'
+              }`}
+              data-testid={`project-filter-${f.id}`}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        {shown.map((p) => {
+          const n = String(PROJECTS.indexOf(p) + 1).padStart(2, '0');
+          const locked = 'tool' in p.link && ((p.link.tool === 'fitness' && fitnessLocked) || (p.link.tool === 'lab' && demoLocked));
+          const body = (
+            <>
+              <div className="flex items-start justify-between gap-3">
+                <span className="font-mono text-3xl font-bold text-[#32FF00]/30 transition-colors group-hover:text-[#32FF00]/70">{n}</span>
+                <ArrowUpRight className="h-5 w-5 text-slate-500 transition-colors group-hover:text-[#32FF00]" aria-hidden="true" />
+              </div>
+              <div className="mt-3 text-[11px] font-semibold uppercase tracking-wider text-[#CCCCCC]">{p.kind}</div>
+              <h3 className="mt-1 flex flex-wrap items-center gap-2 font-display text-lg font-bold text-white">
+                {p.title}
+                {'tool' in p.link && <LaunchBadge product={p.link.tool === 'lab' ? 'demo' : 'fitness'} />}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#CCCCCC]">{p.body}</p>
+              <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Built with">
+                {p.stack.map((s) => (
+                  <li key={s} className="rounded-md border border-[#16213E] bg-[#0F1419] px-2 py-0.5 font-mono text-[11px] text-[#CCCCCC]">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+              <span className="mt-5 inline-block text-sm font-semibold text-white underline underline-offset-4 group-hover:text-[#32FF00]">{locked ? "See what's coming" : p.cta} →</span>
+            </>
+          );
+          const card = 'group flex h-full flex-col rounded-2xl border border-[#16213E] bg-[#16213E]/30 p-6 transition-colors hover:border-[#32FF00]/50';
+          return 'route' in p.link ? (
+            <Link key={p.id} to={p.link.route} className={card} data-testid={`case-${p.id}`}>
+              {body}
+            </Link>
+          ) : (
+            <SiteLink key={p.id} to={linkTo(p.link.tool)} className={card} data-testid={`case-${p.id}`}>
+              {body}
+            </SiteLink>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

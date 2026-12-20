@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Sparkles, Terminal, Mail } from 'lucide-react';
 import { useDemoGate } from '../utils/demoGate';
 import { useFitnessGate } from '../utils/fitnessGate';
+import CommandPalette from './CommandPalette';
 
 interface NavItem {
   name: string;
@@ -96,6 +97,7 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
+            <CommandPalette className="hidden md:inline-flex" />
             <Link
               to={cta.to}
               data-testid="nav-cta"
