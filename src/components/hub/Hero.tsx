@@ -27,7 +27,7 @@ export default function Hero() {
 
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 pb-8 pt-12 sm:px-6 md:pt-20 lg:grid-cols-12 lg:px-8">
         <div className="space-y-7 lg:col-span-7">
-          <div className="hero-rise inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full border border-hub-accent/30 bg-hub-surface/70 py-1.5 pl-3 pr-4 text-xs backdrop-blur" style={{ '--d': '0ms' } as React.CSSProperties} data-testid="hero-availability">
+          <div className="glass relative hero-rise inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full border border-hub-accent/30 bg-hub-surface/70 py-1.5 pl-3 pr-4 text-xs backdrop-blur" style={{ '--d': '0ms' } as React.CSSProperties} data-testid="hero-availability">
             <span className="flex items-center gap-2 font-semibold text-hub-fg">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#32FF00] opacity-60 motion-reduce:hidden" />
@@ -75,7 +75,7 @@ export default function Hero() {
 
         {showcaseOk && (
           <div className="hero-rise lg:col-span-5" style={{ '--d': '400ms' } as React.CSSProperties}>
-            <figure className="float-slow rounded-2xl border border-hub-line bg-hub-surface/70 p-4 shadow-2xl backdrop-blur lime-glow">
+            <figure className="glass relative float-slow rounded-2xl border border-hub-line bg-hub-surface/70 p-4 shadow-2xl backdrop-blur lime-glow">
               <figcaption className="flex items-center justify-between pb-3 text-xs">
                 <span className="flex items-center gap-1.5 font-semibold text-hub-fg">
                   <ScanLine className="h-4 w-4 text-hub-accent" aria-hidden="true" />

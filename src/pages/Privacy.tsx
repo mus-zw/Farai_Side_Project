@@ -91,7 +91,7 @@ export default function Privacy() {
           <span>Delete everything this site stored on this device (and sign out of the fitness account). Your cloud copy, if you have one, is deleted separately in the fitness Profile.</span>
           <button
             type="button"
-            className="min-h-[40px] rounded-lg border border-rose-500/50 px-4 text-xs font-semibold text-rose-300 hover:border-rose-400"
+            className="min-h-[40px] rounded-lg border border-hub-danger/50 px-4 text-xs font-semibold text-hub-danger hover:border-hub-danger"
             data-testid="delete-local-data"
             onClick={async () => {
               if (!window.confirm('Delete your fitness log, settings, consent and all other data this site stored in this browser? This cannot be undone.')) return;

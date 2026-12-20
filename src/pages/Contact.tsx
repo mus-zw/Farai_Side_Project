@@ -271,12 +271,12 @@ export default function Contact({ onNotify }: ContactProps) {
                   placeholder="e.g. Dr. Jane Smith or Alex Miller"
                   className={`w-full rounded-xl border bg-hub-bg px-4 py-3 text-sm text-hub-fg placeholder:text-hub-subtle focus:outline-none transition-colors ${
                     errors.name
-                      ? 'border-rose-500 focus:border-rose-400'
+                      ? 'border-hub-danger focus:border-hub-danger'
                       : 'border-hub-line focus:border-hub-accent focus:shadow-[0_0_10px_rgba(50,255,0,0.3)]'
                   }`}
                 />
                 {errors.name && (
-                  <p className="flex items-center gap-1 text-xs text-rose-400 pt-0.5">
+                  <p className="flex items-center gap-1 text-xs text-hub-danger pt-0.5">
                     <AlertCircle className="h-3 w-3" />
                     <span>{errors.name}</span>
                   </p>
@@ -297,12 +297,12 @@ export default function Contact({ onNotify }: ContactProps) {
                   placeholder="name@organization.com"
                   className={`w-full rounded-xl border bg-hub-bg px-4 py-3 text-sm text-hub-fg placeholder:text-hub-subtle focus:outline-none transition-colors ${
                     errors.email
-                      ? 'border-rose-500 focus:border-rose-400'
+                      ? 'border-hub-danger focus:border-hub-danger'
                       : 'border-hub-line focus:border-hub-accent focus:shadow-[0_0_10px_rgba(50,255,0,0.3)]'
                   }`}
                 />
                 {errors.email && (
-                  <p className="flex items-center gap-1 text-xs text-rose-400 pt-0.5">
+                  <p className="flex items-center gap-1 text-xs text-hub-danger pt-0.5">
                     <AlertCircle className="h-3 w-3" />
                     <span>{errors.email}</span>
                   </p>
@@ -323,12 +323,12 @@ export default function Contact({ onNotify }: ContactProps) {
                   placeholder="Describe your project, research question, or role requirements..."
                   className={`w-full rounded-xl border bg-hub-bg px-4 py-3 text-sm text-hub-fg placeholder:text-hub-subtle focus:outline-none transition-colors resize-y ${
                     errors.message
-                      ? 'border-rose-500 focus:border-rose-400'
+                      ? 'border-hub-danger focus:border-hub-danger'
                       : 'border-hub-line focus:border-hub-accent focus:shadow-[0_0_10px_rgba(50,255,0,0.3)]'
                   }`}
                 />
                 {errors.message && (
-                  <p className="flex items-center gap-1 text-xs text-rose-400 pt-0.5">
+                  <p className="flex items-center gap-1 text-xs text-hub-danger pt-0.5">
                     <AlertCircle className="h-3 w-3" />
                     <span>{errors.message}</span>
                   </p>

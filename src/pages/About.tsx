@@ -70,7 +70,7 @@ export default function About() {
 
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 pb-8 pt-12 sm:px-6 md:pt-20 lg:grid-cols-12 lg:px-8">
           <div className="space-y-7 lg:col-span-7">
-            <div className="hero-rise inline-flex items-center gap-2 rounded-full border border-hub-accent/30 bg-hub-surface/70 py-1.5 pl-3 pr-4 text-xs font-semibold text-hub-fg backdrop-blur" {...rise(0)}>
+            <div className="glass relative hero-rise inline-flex items-center gap-2 rounded-full border border-hub-accent/30 bg-hub-surface/70 py-1.5 pl-3 pr-4 text-xs font-semibold text-hub-fg backdrop-blur" {...rise(0)}>
               <span className="h-2 w-2 rounded-full bg-[#32FF00]" aria-hidden="true" />
               Curriculum vitae &amp; research profile
             </div>
@@ -112,7 +112,7 @@ export default function About() {
           </div>
 
           <div className="hero-rise lg:col-span-5" {...rise(400)}>
-            <aside className="float-slow rounded-2xl border border-hub-line bg-hub-surface/70 p-6 shadow-2xl backdrop-blur lime-glow" aria-label="At a glance">
+            <aside className="glass relative float-slow rounded-2xl border border-hub-line bg-hub-surface/70 p-6 shadow-2xl backdrop-blur lime-glow" aria-label="At a glance">
               <div className="flex items-center gap-2 pb-4 text-xs font-semibold text-hub-fg">
                 <Sparkles className="h-4 w-4 text-hub-accent" aria-hidden="true" /> At a glance
               </div>
@@ -238,7 +238,7 @@ export default function About() {
 
       {/* 6. Philosophy */}
       <section id="philosophy" className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8">
-        <div {...reveal(0, 'scale')} className="relative overflow-hidden rounded-3xl border border-hub-accent/30 bg-hub-surface/40 p-8 sm:p-12">
+        <div {...reveal(0, 'scale')} className="glass relative overflow-hidden rounded-3xl border border-hub-accent/30 bg-hub-surface/40 p-8 sm:p-12">
           <div aria-hidden="true" className="float-slow pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-hub-accent/10 blur-3xl" />
           <div aria-hidden="true" className="float-slow pointer-events-none absolute -bottom-24 -right-16 h-64 w-64 rounded-full bg-hub-accent-2/10 blur-3xl [animation-delay:-3s]" />
           <div className="max-w-3xl space-y-4">

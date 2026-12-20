@@ -18,7 +18,7 @@ export default function ContactCards() {
   const card = 'spotlight group flex items-center gap-4 rounded-2xl border border-hub-line bg-hub-surface/40 p-5 hover:border-hub-accent/50';
   return (
     <section id="contact" className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8" data-testid="contact-cards">
-      <div {...reveal(0, 'scale')} className="relative overflow-hidden rounded-3xl border border-hub-accent/30 bg-hub-surface/40 p-6 sm:p-10">
+      <div {...reveal(0, 'scale')} className="glass relative overflow-hidden rounded-3xl border border-hub-accent/30 bg-hub-surface/40 p-6 sm:p-10">
         <div aria-hidden="true" className="float-slow pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-hub-accent/10 blur-3xl" />
         <SectionHeading eyebrow="Contact" title={<>Let&apos;s talk about your team</>}>
           I'm open to graduate and junior roles in software engineering, data analysis and ML/computer vision, in South Africa or remote. The quickest way to reach me is email.

@@ -2,11 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0F1419" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Farai B Musariri — Computer Vision & AI</title>
-    <meta name="description" content="Portfolio and interactive multi-class object detection, segmentation, and classification demos by Farai B Musariri, MSc Computer Science candidate at Rhodes University." />
+    <meta name="description" content="Farai B Musariri: full-time MSc Computer Science researcher at Rhodes University working on small-object detection, with two papers accepted at SATNAC and SACAIR 2026. Open to graduate and junior roles in software engineering, data and ML/computer vision." />
     <meta property="og:title" content="Farai B Musariri — Computer Vision & AI" />
-    <meta property="og:description" content="Portfolio and interactive multi-class object detection, segmentation, and classification demos by Farai B Musariri, MSc Computer Science candidate at Rhodes University." />
+    <meta property="og:description" content="Farai B Musariri: full-time MSc Computer Science researcher at Rhodes University working on small-object detection, with two papers accepted at SATNAC and SACAIR 2026. Open to graduate and junior roles in software engineering, data and ML/computer vision." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://farai-side-project.vercel.app/" />
     <meta property="og:image" content="https://farai-side-project.vercel.app/demo-preview/urban_traffic_detected.jpg" />
@@ -17,6 +19,22 @@
       try {
         if (localStorage.getItem('hub-theme') === 'light' && !/^\/(demo|fitness)(\/|$)/.test(location.pathname)) {
           document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+      // Keep in step with src/utils/glass.ts (same key, default and maths).
+      try {
+        if (!/^\/(demo|fitness)(\/|$)/.test(location.pathname)) {
+          var raw = localStorage.getItem('hub-glass');
+          var g = raw === null ? 60 : Math.max(0, Math.min(100, Math.round(Number(raw) || 0)));
+          if (g > 0) {
+            var r = document.documentElement;
+            r.setAttribute('data-glass', '');
+            r.style.setProperty('--glass-blur', (6 + g * 0.22).toFixed(1) + 'px');
+            r.style.setProperty('--glass-tint', (88 - g * 0.68).toFixed(1) + '%');
+            r.style.setProperty('--glass-sat', (110 + g * 0.7).toFixed(0) + '%');
+            r.style.setProperty('--glass-sheen', (0.04 + g * 0.0018).toFixed(3));
+            r.style.setProperty('--glass-hi', (0.06 + g * 0.0024).toFixed(3));
+          }
         }
       } catch (e) {}
     </script>

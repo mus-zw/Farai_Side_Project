@@ -27,8 +27,10 @@ import { EntitlementProvider } from './components/pro/EntitlementProvider';
 import ProfileModal from './components/ProfileModal';
 import SpokeLayout from './components/SpokeLayout';
 import Privacy from './pages/Privacy';
+import NotFound from './pages/NotFound';
 import { APP_MODE } from './utils/site';
 import { ThemeSync } from './utils/theme';
+import { GlassSync } from './utils/glass';
 
 /**
  * Handles smooth scrolling on navigation:
@@ -75,6 +77,7 @@ export default function App() {
     <EntitlementProvider>
       <ScrollHandler />
       <ThemeSync />
+      <GlassSync />
       <div className="isolate flex min-h-screen flex-col bg-hub-bg text-hub-muted font-sans selection:bg-[#32FF00] selection:text-[#0F1419]">
         <Routes>
           {/* The fitness area is its own app: no portfolio navbar or footer. */}
@@ -130,8 +133,8 @@ export default function App() {
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact onNotify={addNotification} />} />
               <Route path="/privacy" element={<Privacy />} />
-              {/* Fallback route */}
-              <Route path="*" element={<Home />} />
+              {/* Unknown URLs get a real "not found" page rather than a copy of the home page. */}
+              <Route path="*" element={<NotFound />} />
             </Route>
           )}
 

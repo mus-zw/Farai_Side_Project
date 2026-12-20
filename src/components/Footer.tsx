@@ -6,7 +6,7 @@ export default function Footer() {
   // Only link to the demo once visitors can open it.
   const demoLocked = useDemoGate().badge;
   return (
-    <footer className="border-t border-hub-line bg-hub-deep/85 py-12 backdrop-blur-sm text-sm text-hub-muted">
+    <footer className="glass relative border-t border-hub-line bg-hub-deep/85 py-12 backdrop-blur-sm text-sm text-hub-muted">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           {/* Column 1: Info */}
@@ -18,8 +18,8 @@ export default function Footer() {
               </span>
             </div>
             <p className="max-w-md text-hub-muted text-xs sm:text-sm leading-relaxed">
-              MSc Computer Science candidate at Rhodes University specialising in small-object detection,
-              aerial wildlife monitoring, and unsupervised domain adaptation.
+              Full-time MSc Computer Science researcher at Rhodes University, working on small-object
+              detection: counting penguins at camera sites a model has never seen.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 text-xs text-hub-subtle pt-1">
               <div className="flex items-center gap-1.5">

@@ -44,7 +44,7 @@ export default function DemoLaunchingSoon() {
   return (
     <div className="mx-auto max-w-5xl space-y-12 px-4 py-12 sm:px-6 lg:px-8" data-testid="demo-launching-soon">
       <header className="space-y-4">
-        <span className="inline-flex items-center rounded-full border border-amber-400/50 bg-amber-400/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-amber-300">Launching Soon</span>
+        <span className="inline-flex items-center rounded-full border border-hub-warn/50 bg-hub-warn/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-hub-warn">Launching Soon</span>
         <h1 className="font-display text-4xl font-extrabold leading-tight text-hub-fg sm:text-5xl">
           The CV Auto-Labeler is <span className="text-hub-accent">launching soon</span>
         </h1>
@@ -108,7 +108,7 @@ export default function DemoLaunchingSoon() {
             </form>
           )}
           {error && (
-            <p role="alert" className="mt-1 text-[11px] text-rose-300" data-testid="demo-owner-error">
+            <p role="alert" className="mt-1 text-[11px] text-hub-danger" data-testid="demo-owner-error">
               {error}
             </p>
           )}

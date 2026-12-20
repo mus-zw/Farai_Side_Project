@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Sparkles, Terminal, Mail } from 'lucide-react';
 import { useDemoGate } from '../utils/demoGate';
 import { useFitnessGate } from '../utils/fitnessGate';
+import GlassControl from './GlassControl';
 import CommandPalette from './CommandPalette';
 import ThemeToggle from './ThemeToggle';
 import ScrollProgress from './ScrollProgress';
@@ -65,7 +66,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full border-b border-hub-line bg-hub-bg/95 backdrop-blur-md">
+      <header className="glass site-header sticky top-0 z-50 w-full border-b border-hub-line">
         <ScrollProgress />
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Brand */}
@@ -100,7 +101,8 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <CommandPalette className="hidden md:inline-flex" />
+            <CommandPalette className="inline-flex" />
+            <GlassControl className="hidden md:block" />
             <ThemeToggle />
             <Link
               to={cta.to}
@@ -126,7 +128,7 @@ export default function Navbar() {
 
         {/* Mobile drawer */}
         {mobileMenuOpen && (
-          <div className="relative z-50 border-b border-hub-line bg-hub-bg px-4 pb-6 pt-3 md:hidden">
+          <div className="glass glass-overlay relative z-50 border-b border-hub-line bg-hub-bg px-4 pb-6 pt-3 md:hidden">
             <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1">
               {navLinks.map((item) => {
                 const active = isActive(item);
@@ -144,6 +146,7 @@ export default function Navbar() {
                   </Link>
                 );
               })}
+              <GlassControl inline className="mt-3" />
               <div className="pt-4">
                 <Link to={cta.to} onClick={() => setMobileMenuOpen(false)} className="btn-solid flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm">
                   <cta.Icon className="h-4 w-4" aria-hidden="true" />

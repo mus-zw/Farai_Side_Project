@@ -101,19 +101,19 @@ export default function CommandPalette({ className = '' }: { className?: string 
         ref={trigger}
         type="button"
         onClick={() => setOpen(true)}
-        className={`min-h-[40px] items-center gap-2 rounded-xl border border-hub-line bg-hub-surface/50 px-3 text-sm text-hub-muted transition-colors hover:border-hub-accent/40 hover:text-hub-fg ${className}`}
+        className={`min-h-[40px] min-w-[40px] justify-center items-center gap-2 rounded-xl border border-hub-line bg-hub-surface/50 px-3 text-sm text-hub-muted transition-colors hover:border-hub-accent/40 hover:text-hub-fg ${className}`}
         aria-label="Search the site"
         aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}
         data-testid="palette-trigger"
       >
         <Search className="h-4 w-4" aria-hidden="true" />
-        <span>Search</span>
-        <kbd className="rounded border border-hub-line-strong bg-hub-bg px-1.5 font-mono text-[10px] text-hub-muted">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
+        <span className="hidden md:inline">Search</span>
+        <kbd className="hidden md:inline rounded border border-hub-line-strong bg-hub-bg px-1.5 font-mono text-[10px] text-hub-muted">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
       </button>
 
       {open && (
         <div className="fixed inset-0 z-[60] flex items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-sm" onMouseDown={(e) => e.target === e.currentTarget && close()}>
-          <div role="dialog" aria-modal="true" aria-label="Search the site" className="w-full max-w-lg overflow-hidden rounded-2xl border border-hub-accent/30 bg-hub-bg shadow-2xl" data-testid="palette">
+          <div role="dialog" aria-modal="true" aria-label="Search the site" className="glass glass-overlay relative w-full max-w-lg overflow-hidden rounded-2xl border border-hub-accent/30 bg-hub-bg shadow-2xl" data-testid="palette">
             <div className="flex items-center gap-3 border-b border-hub-line px-4">
               <Search className="h-4 w-4 shrink-0 text-hub-accent" aria-hidden="true" />
               <input

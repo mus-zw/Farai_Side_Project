@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://farai-side-project.vercel.app/sitemap.xml

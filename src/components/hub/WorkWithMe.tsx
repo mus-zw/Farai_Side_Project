@@ -34,7 +34,7 @@ export default function WorkWithMe() {
 
   return (
     <section id="work-with-me" className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6 lg:px-8" data-testid="work-with-me">
-      <div className="rounded-2xl border border-hub-accent/30 bg-hub-surface/40 p-6 sm:p-8">
+      <div className="glass relative rounded-2xl border border-hub-accent/30 bg-hub-surface/40 p-6 sm:p-8">
         <h2 className="font-display text-2xl font-bold text-hub-fg">Work with me</h2>
         <p className="mt-1 max-w-2xl text-sm text-hub-subtle">Hiring? See the contact details above. I also take on small computer vision projects: start with a short call, or go straight to a two-week proof of concept.</p>
 
@@ -57,12 +57,12 @@ export default function WorkWithMe() {
           <label className="space-y-1 text-xs text-hub-muted">
             Name
             <input className={input} value={f.name} maxLength={80} onChange={(e) => setF({ ...f, name: e.target.value })} data-testid="intake-name" aria-invalid={Boolean(errors.name)} />
-            {errors.name && <span className="text-rose-300">{errors.name}</span>}
+            {errors.name && <span className="text-hub-danger">{errors.name}</span>}
           </label>
           <label className="space-y-1 text-xs text-hub-muted">
             Email
             <input className={input} type="email" value={f.email} maxLength={120} onChange={(e) => setF({ ...f, email: e.target.value })} data-testid="intake-email" aria-invalid={Boolean(errors.email)} />
-            {errors.email && <span className="text-rose-300">{errors.email}</span>}
+            {errors.email && <span className="text-hub-danger">{errors.email}</span>}
           </label>
           <label className="space-y-1 text-xs text-hub-muted">
             Company (optional)
@@ -79,7 +79,7 @@ export default function WorkWithMe() {
           <label className="space-y-1 text-xs text-hub-muted sm:col-span-2">
             What do you want to detect or build?
             <textarea className={`${input} min-h-[96px] py-2`} value={f.brief} maxLength={1200} onChange={(e) => setF({ ...f, brief: e.target.value })} data-testid="intake-brief" aria-invalid={Boolean(errors.brief)} />
-            {errors.brief && <span className="text-rose-300">{errors.brief}</span>}
+            {errors.brief && <span className="text-hub-danger">{errors.brief}</span>}
           </label>
           <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
             <button type="submit" className="min-h-[44px] rounded-xl bg-[#32FF00] px-5 text-sm font-bold text-[#0F1419]" data-testid="intake-submit">

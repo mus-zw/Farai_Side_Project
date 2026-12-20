@@ -32,16 +32,16 @@ export default function Toast({ toasts, onDismiss }: ToastProps) {
       className={`fixed right-6 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none ${inFitness ? 'bottom-44 right-4 left-4 ml-auto' : 'bottom-6'}`}
     >
       {toasts.map((toast) => {
-        let icon = <Info className="h-4 w-4 text-cyan-400 shrink-0" />;
-        let borderClass = 'border-cyan-500/30';
+        let icon = <Info className="h-4 w-4 text-hub-accent-2 shrink-0" />;
+        let borderClass = 'border-hub-accent-2/30';
         let bgClass = 'bg-hub-bg/95';
 
         if (toast.type === 'success') {
           icon = <CheckCircle2 className="h-4 w-4 text-hub-accent shrink-0" />;
           borderClass = 'border-hub-accent/40';
         } else if (toast.type === 'error') {
-          icon = <AlertCircle className="h-4 w-4 text-rose-400 shrink-0" />;
-          borderClass = 'border-rose-500/40';
+          icon = <AlertCircle className="h-4 w-4 text-hub-danger shrink-0" />;
+          borderClass = 'border-hub-danger/40';
         }
 
         return (

@@ -72,8 +72,8 @@ export default function LatencyBenchmark() {
       <p className="mt-2 text-xs text-hub-subtle">
         Runs the same YOLO11n pipeline the demo uses ({WARMUP} warm-up passes, then {RUNS} timed). Real timings from your hardware; nothing is uploaded. The first run downloads the model and runtime (about 40 MB).
       </p>
-      {state === 'working' && <p className="mt-3 text-xs text-amber-300" data-testid="benchmark-phase">{phase || 'Starting…'}</p>}
-      {state === 'error' && <p className="mt-3 text-xs text-rose-300" role="alert" data-testid="benchmark-error">{error}</p>}
+      {state === 'working' && <p className="mt-3 text-xs text-hub-warn" data-testid="benchmark-phase">{phase || 'Starting…'}</p>}
+      {state === 'error' && <p className="mt-3 text-xs text-hub-danger" role="alert" data-testid="benchmark-error">{error}</p>}
       {state === 'done' && result && (
         <div className="mt-4" data-testid="benchmark-result">
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">

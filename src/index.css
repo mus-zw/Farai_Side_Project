@@ -29,6 +29,8 @@
   --color-hub-subtle: var(--hub-subtle);
   --color-hub-accent: var(--hub-accent);
   --color-hub-accent-2: var(--hub-accent-2);
+  --color-hub-danger: var(--hub-danger);
+  --color-hub-warn: var(--hub-warn);
 }
 
 :root {
@@ -52,6 +54,8 @@
   --hub-accent: #32FF00;
   --hub-glow: rgba(50, 255, 0, 0.25);
   --hub-accent-2: #00E5FF;
+  --hub-danger: #FDA4AF;
+  --hub-warn: #FCD34D;
 }
 
 :root[data-theme='light'] {
@@ -67,6 +71,8 @@
   --hub-accent: #1C7400;
   --hub-glow: rgba(28, 116, 0, 0.18);
   --hub-accent-2: #006F85;
+  --hub-danger: #BE123C;
+  --hub-warn: #92400E;
 }
 
 body {
@@ -596,6 +602,67 @@ body {
   transform: translateX(-120%); transition: transform 0.7s ease;
 }
 .btn-shine:hover::after { transform: translateX(120%); }
+
+/* ---------- Liquid glass ----------
+   Turned on by <html data-glass> with the visitor's level in --glass-* (see utils/glass.ts).
+   Cards (.spotlight) and panels (.glass) become frosted, see-through glass with a bright top edge
+   and a soft diagonal sheen. Unlayered, so it wins over the Tailwind background utilities. */
+.glass { isolation: isolate; }
+:root[data-glass] .spotlight,
+:root[data-glass] .glass {
+  background-color: color-mix(in srgb, var(--hub-surface) var(--glass-tint), transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  border-color: color-mix(in srgb, var(--glass-edge-color) 100%, transparent);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, var(--glass-hi)),
+    inset 0 -1px 0 0 rgba(255, 255, 255, calc(var(--glass-hi) * 0.35)),
+    0 12px 32px -16px rgba(0, 0, 0, var(--glass-drop));
+}
+:root[data-glass] .spotlight:hover {
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, calc(var(--glass-hi) * 1.4)),
+    inset 0 -1px 0 0 rgba(255, 255, 255, calc(var(--glass-hi) * 0.35)),
+    0 18px 40px -18px var(--hub-glow);
+}
+:root[data-glass] .spotlight::after,
+:root[data-glass] .glass::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, var(--glass-sheen)) 0%,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(255, 255, 255, 0) 62%,
+    rgba(255, 255, 255, calc(var(--glass-sheen) * 0.6)) 100%);
+}
+:root { --glass-edge-color: rgba(255, 255, 255, 0.12); --glass-drop: 0.45; }
+:root[data-theme='light'] { --glass-edge-color: rgba(255, 255, 255, 0.85); --glass-drop: 0.12; }
+
+/* The header's frosted background lives on a pseudo-element, not the header itself. A blur (or any
+   backdrop-filter) on the header would make it the containing block for its position:fixed children
+   (the search overlay shrank to the header strip) and stop pop-ups inside it from blurring the page. */
+.site-header { isolation: isolate; }
+.site-header::before {
+  content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background-color: color-mix(in srgb, var(--hub-bg) 95%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+:root[data-glass] header.site-header { background-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root[data-glass] .site-header::before {
+  background-color: color-mix(in srgb, var(--hub-bg) calc(var(--glass-tint) * 0.9), transparent);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+}
+/* Pop-ups stay readable at every glass level: frosted, but mostly opaque. */
+:root[data-glass] .glass.glass-overlay { background-color: color-mix(in srgb, var(--hub-bg) 86%, transparent); }
+
+/* The glass level slider */
+.glass-range { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--hub-line-strong), var(--hub-accent)); outline-offset: 4px; }
+.glass-range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 2px solid var(--hub-accent); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); cursor: pointer; }
+.glass-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid var(--hub-accent); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); cursor: pointer; }
+
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-glass] .spotlight, :root[data-glass] .glass { -webkit-backdrop-filter: none; backdrop-filter: none; background-color: var(--hub-surface); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .hero-rise, .text-shimmer, .scan-line, .float-slow, .scroll-wheel, .marquee-track { animation: none !important; }

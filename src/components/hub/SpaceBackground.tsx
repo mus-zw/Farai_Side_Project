@@ -4,14 +4,19 @@ import { prefersReducedMotion } from '../../utils/motion';
 import { isUnthemedPath } from '../../utils/theme';
 
 /**
- * A fixed deep-space backdrop behind every portfolio page: twinkling stars in three depths, a crescent
+ * A fixed backdrop behind every portfolio page, with one scene per theme.
+ *
+ * Dark: deep space: twinkling stars in three depths, a crescent
  * moon, a Mars-like planet, a ringed planet, a small ice giant, a slowly turning spiral galaxy, soft
  * nebula clouds and the odd shooting star. It stays put while the page scrolls, and each layer drifts
  * at its own speed (parallax), so new bodies float into view further down the page.
  *
  * Bodies are painted once to small offscreen canvases and then just copied each frame, so a frame is
- * cheap. The loop pauses on a hidden tab; with reduced motion it draws one still frame. In the light
- * theme everything is softer and the stars turn dark, so it reads as a faint star chart on paper.
+ * cheap. The loop pauses on a hidden tab; with reduced motion it draws one still frame.
+ *
+ * Light: a bright "lab notebook": slow pastel colour clouds, a faint dot grid like graph paper, and
+ * floating outline shapes (rings, plus signs, triangles, keypoint links and detection boxes with
+ * labels, a nod to the computer vision work) that drift and bob at different scroll speeds.
  */
 
 type Sprite = HTMLCanvasElement;
@@ -241,6 +246,9 @@ export default function SpaceBackground() {
     let stars: Star[] = [];
     let bodies: Body[] = [];
     let nebulae: Body[] = [];
+    type Shape = { kind: 'box' | 'ring' | 'plus' | 'tri' | 'keys'; fx: number; fy: number; speed: number; size: number; color: string; phase: number; spin: number; label?: string; aspect: number };
+    let shapes: Shape[] = [];
+    let grid: CanvasPattern | null = null;
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
     let shooting: { x: number; y: number; vx: number; vy: number; life: number } | null = null;
     let nextShot = performance.now() + 4000;
@@ -277,6 +285,31 @@ export default function SpaceBackground() {
         { img: makeRinged(26 * k), fx: 0.2, fy: 0.86, speed: 0.18, alpha: 0.9 },
         { img: makeIce(14 * k), fx: 0.55, fy: 0.3, speed: 0.3, alpha: 0.85 },
       ];
+      const lr = rng(77);
+      const COLORS = ['28,116,0', '0,111,133', '194,65,12', '109,40,217'];
+      const LABELS = ['penguin 0.94', 'person 0.88', 'car 0.91', 'bird 0.97', 'dog 0.86', 'bicycle 0.79'];
+      const kinds: Shape['kind'][] = ['box', 'ring', 'plus', 'box', 'tri', 'keys', 'ring', 'plus', 'box', 'tri', 'ring', 'keys', 'plus', 'box', 'ring', 'tri'];
+      shapes = kinds.slice(0, w < 700 ? 10 : 16).map((kind, i) => ({
+        kind,
+        fx: ((i * 0.618) % 1) * 0.9 + 0.05,
+        fy: (i + lr() * 0.6) / 16,
+        speed: 0.06 + lr() * 0.22,
+        size: (kind === 'box' ? 70 + lr() * 60 : kind === 'ring' ? 18 + lr() * 34 : 12 + lr() * 14) * k,
+        color: COLORS[i % COLORS.length],
+        phase: lr() * Math.PI * 2,
+        spin: (lr() - 0.5) * 0.6,
+        label: kind === 'box' ? LABELS[i % LABELS.length] : undefined,
+        aspect: 0.6 + lr() * 0.5,
+      }));
+      const tile = document.createElement('canvas');
+      tile.width = tile.height = 26;
+      const tc = tile.getContext('2d')!;
+      tc.fillStyle = 'rgba(15,20,25,0.11)';
+      tc.beginPath();
+      tc.arc(13, 13, 1, 0, Math.PI * 2);
+      tc.fill();
+      grid = ctx.createPattern(tile, 'repeat');
+
       nebulae = [
         { img: makeNebula(320 * k, 'rgba(130,80,255,0.35)', 'rgba(0,200,255,0.25)'), fx: 0.2, fy: 0.18, speed: 0.04, alpha: 0.55 },
         { img: makeNebula(280 * k, 'rgba(255,80,160,0.25)', 'rgba(90,60,255,0.3)'), fx: 0.85, fy: 0.72, speed: 0.04, alpha: 0.5 },
@@ -290,14 +323,138 @@ export default function SpaceBackground() {
       return { x: b.fx * w + pointer.x * b.speed * 60, y: y + pointer.y * b.speed * 40 };
     };
 
+    const drawLight = (t: number, scroll: number) => {
+      // Pastel colour clouds, drifting slowly.
+      const blobs: [number, number, string, number][] = [
+        [0.15, 0.15, '60,200,120', 0.2],
+        [0.85, 0.3, '40,150,230', 0.16],
+        [0.3, 0.8, '255,160,90', 0.15],
+        [0.75, 0.85, '150,110,255', 0.13],
+      ];
+      const R = Math.max(w, h) * 0.5;
+      blobs.forEach(([fx, fy, rgb, a], i) => {
+        const x = fx * w + Math.sin(t * 0.00008 + i * 1.7) * w * 0.08 + pointer.x * 30;
+        const y = ((((fy * h * 1.6 - scroll * 0.05) % (h * 1.6)) + h * 1.6) % (h * 1.6)) - h * 0.3 + Math.cos(t * 0.00006 + i) * h * 0.06;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, R);
+        g.addColorStop(0, `rgba(${rgb},${a})`);
+        g.addColorStop(1, `rgba(${rgb},0)`);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      });
+
+      // Graph-paper dots, scrolling a little slower than the page.
+      if (grid) {
+        const off = -((scroll * 0.15) % 26);
+        ctx.save();
+        ctx.translate(pointer.x * 6, off + pointer.y * 6);
+        ctx.fillStyle = grid;
+        ctx.fillRect(-26, -26, w + 52, h + 52);
+        ctx.restore();
+      }
+
+      ctx.font = `600 ${Math.round(10 * Math.max(0.8, Math.min(1, w / 1280)))}px "JetBrains Mono", ui-monospace, monospace`;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      for (const sh of shapes) {
+        const cycle = h * 2.4;
+        const x = sh.fx * w + pointer.x * sh.speed * 60;
+        const y = ((((sh.fy * cycle - scroll * sh.speed) % cycle) + cycle) % cycle) - h * 0.2 + Math.sin(t * 0.0006 + sh.phase) * 8 + pointer.y * sh.speed * 40;
+        const rot = t * 0.0002 * sh.spin + sh.phase;
+        const c = (a: number) => `rgba(${sh.color},${a})`;
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = c(0.42);
+        ctx.fillStyle = c(0.42);
+        ctx.save();
+        ctx.translate(x, y);
+        if (sh.kind === 'box') {
+          // Detection box: corner brackets and a label tag.
+          const bw = sh.size;
+          const bh = sh.size * sh.aspect;
+          const L = Math.min(bw, bh) * 0.28;
+          const corners: [number, number, number, number][] = [[-1, -1, 1, 1], [1, -1, -1, 1], [-1, 1, 1, -1], [1, 1, -1, -1]];
+          ctx.lineWidth = 2;
+          for (const [sx, sy, dx, dy] of corners) {
+            const cx = (sx * bw) / 2;
+            const cy = (sy * bh) / 2;
+            ctx.beginPath();
+            ctx.moveTo(cx + dx * L, cy);
+            ctx.lineTo(cx, cy);
+            ctx.lineTo(cx, cy + dy * L);
+            ctx.stroke();
+          }
+          ctx.setLineDash([3, 5]);
+          ctx.lineWidth = 1;
+          ctx.strokeStyle = c(0.18);
+          ctx.strokeRect(-bw / 2, -bh / 2, bw, bh);
+          ctx.setLineDash([]);
+          if (sh.label) {
+            const tw = ctx.measureText(sh.label).width + 10;
+            ctx.fillStyle = c(0.55);
+            ctx.fillRect(-bw / 2, -bh / 2 - 16, tw, 15);
+            ctx.fillStyle = 'rgba(255,255,255,0.95)';
+            ctx.fillText(sh.label, -bw / 2 + 5, -bh / 2 - 5);
+          }
+        } else if (sh.kind === 'ring') {
+          ctx.beginPath();
+          ctx.arc(0, 0, sh.size, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.globalAlpha = 0.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, sh.size * 0.55, rot, rot + Math.PI * 1.2);
+          ctx.stroke();
+          ctx.globalAlpha = 1;
+        } else if (sh.kind === 'plus') {
+          ctx.rotate(rot);
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(-sh.size, 0);
+          ctx.lineTo(sh.size, 0);
+          ctx.moveTo(0, -sh.size);
+          ctx.lineTo(0, sh.size);
+          ctx.stroke();
+        } else if (sh.kind === 'tri') {
+          ctx.rotate(rot);
+          ctx.beginPath();
+          for (let i = 0; i < 3; i++) {
+            const a = (i / 3) * Math.PI * 2 - Math.PI / 2;
+            ctx[i ? 'lineTo' : 'moveTo'](Math.cos(a) * sh.size * 1.3, Math.sin(a) * sh.size * 1.3);
+          }
+          ctx.closePath();
+          ctx.stroke();
+        } else {
+          // Keypoint links, like a pose skeleton fragment.
+          const pts: [number, number][] = [[-sh.size * 1.6, sh.size], [0, -sh.size * 0.4], [sh.size * 1.4, sh.size * 0.6], [sh.size * 0.4, -sh.size * 1.8]];
+          ctx.rotate(rot * 0.3);
+          ctx.strokeStyle = c(0.3);
+          ctx.beginPath();
+          ctx.moveTo(...pts[0]);
+          ctx.lineTo(...pts[1]);
+          ctx.lineTo(...pts[2]);
+          ctx.moveTo(...pts[1]);
+          ctx.lineTo(...pts[3]);
+          ctx.stroke();
+          for (const [px, py] of pts) {
+            ctx.beginPath();
+            ctx.arc(px, py, 3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      }
+    };
+
     const draw = (t: number) => {
       const scroll = window.scrollY;
       ctx.clearRect(0, 0, w, h);
-      const soft = light ? 0.35 : 1;
+      if (light) {
+        drawLight(t, scroll);
+        return;
+      }
+      const soft = 1;
 
       for (const n of nebulae) {
         const p = place(n, scroll);
-        ctx.globalAlpha = n.alpha * (light ? 0.25 : 1);
+        ctx.globalAlpha = n.alpha;
         ctx.drawImage(n.img, p.x - n.img.width / 2, p.y - n.img.height / 2);
       }
 
@@ -306,9 +463,9 @@ export default function SpaceBackground() {
         const y = (((s.y - scroll * speeds[s.layer]) % h) + h) % h;
         const x = s.x + pointer.x * (s.layer + 1) * 4;
         const twinkle = 0.55 + 0.45 * Math.sin(t * 0.001 * s.tw + s.phase);
-        ctx.globalAlpha = twinkle * (s.layer === 2 ? 1 : 0.8) * (light ? 0.5 : 1);
-        ctx.fillStyle = light ? '#36414C' : s.warm > 0.85 ? '#FFE2B8' : s.warm > 0.65 ? '#BFD9FF' : '#FFFFFF';
-        if (s.layer === 2 && !light) {
+        ctx.globalAlpha = twinkle * (s.layer === 2 ? 1 : 0.8);
+        ctx.fillStyle = s.warm > 0.85 ? '#FFE2B8' : s.warm > 0.65 ? '#BFD9FF' : '#FFFFFF';
+        if (s.layer === 2) {
           // Bright stars get a soft cross flare.
           ctx.fillRect(x - s.r * 2.2, y - 0.3, s.r * 4.4, 0.6);
           ctx.fillRect(x - 0.3, y - s.r * 2.2, 0.6, s.r * 4.4);
@@ -320,7 +477,7 @@ export default function SpaceBackground() {
 
       for (const b of bodies) {
         const p = place(b, scroll);
-        ctx.globalAlpha = b.alpha * (light ? 0.55 : 1);
+        ctx.globalAlpha = b.alpha;
         if (b.spin) {
           ctx.save();
           ctx.translate(p.x, p.y);
@@ -336,9 +493,9 @@ export default function SpaceBackground() {
         const tail = 90;
         const len = Math.hypot(shooting.vx, shooting.vy);
         const g = ctx.createLinearGradient(shooting.x, shooting.y, shooting.x - (shooting.vx / len) * tail, shooting.y - (shooting.vy / len) * tail);
-        g.addColorStop(0, light ? 'rgba(54,65,76,0.8)' : 'rgba(255,255,255,0.95)');
+        g.addColorStop(0, 'rgba(255,255,255,0.95)');
         g.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.globalAlpha = Math.min(1, shooting.life) * soft * (light ? 2 : 1);
+        ctx.globalAlpha = Math.min(1, shooting.life) * soft;
         ctx.strokeStyle = g;
         ctx.lineWidth = 1.6;
         ctx.beginPath();
